@@ -1,0 +1,866 @@
+===== api/client.ts =====
+import type {
+  CheckAnswerRequest,
+  CheckAnswerResponse,
+  ExerciseQuestion,
+  LanguageCode,
+} from "./types";
+import * as demo from "./demo";
+
+const API_BASE: string = import.meta.env.VITE_API_BASE ?? "/api/v1";
+
+export class ApiError extends Error {
+  constructor(message: string, public status: number) {
+    super(message);
+  }
+}
+
+/**
+ * "api"  : le backend Django répond.
+ * "demo" : backend injoignable → on bascule sur un petit jeu de données local
+ *          (extrait de data/processed/app_ready.csv) pour que l'appli reste utilisable.
+ */
+export type Mode = "api" | "demo";
+let mode: Mode | null = null;
+const listeners = new Set<(m: Mode) => void>();
+
+export function getMode(): Mode | null {
+  return mode;
+}
+export function onModeChange(fn: (m: Mode) => void) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+function setMode(m: Mode) {
+  if (mode !== m) {
+    mode = m;
+    listeners.forEach((fn) => fn(m));
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    ...init,
+  });
+  const isJson = res.headers.get("content-type")?.includes("application/json");
+  // Un proxy Vite sans backend renvoie souvent du HTML ou un 502/504 : on le traite comme "injoignable".
+  if (!isJson) throw new TypeError("Backend unreachable");
+  const body = await res.json();
+  if (!res.ok) throw new ApiError(body?.detail ?? `Erreur ${res.status}`, res.status);
+  return body as T;
+}
+
+/** Essaie l'API ; en cas de panne réseau, passe en mode démo. Les erreurs métier (400/404) remontent. */
+async function withFallback<T>(apiCall: () => Promise<T>, demoCall: () => T): Promise<T> {
+  if (mode === "demo") return demoCall();
+  try {
+    const result = await apiCall();
+    setMode("api");
+    return result;
+  } catch (err) {
+    if (err instanceof ApiError) {
+      setMode("api");
+      throw err;
+    }
+    setMode("demo");
+    return demoCall();
+  }
+}
+
+export function fetchRandomExercise(language: LanguageCode): Promise<ExerciseQuestion> {
+  return withFallback(
+    () => request<ExerciseQuestion>(`/exercises/random/?language_code=${language}`),
+    () => demo.randomExercise(language),
+  );
+}
+
+export function checkAnswer(payload: CheckAnswerRequest): Promise<CheckAnswerResponse> {
+  return withFallback(
+    () =>
+      request<CheckAnswerResponse>(`/exercises/check/`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    () => demo.checkAnswer(payload),
+  );
+}
+
+/** Permet de retenter l'API après une bascule en mode démo. */
+export function resetMode() {
+  mode = null;
+}
+===== api/types.ts =====
+// Types alignés sur content/serializers.py et content/views.py du backend Django.
+
+export type LanguageCode = "mey" | "fuc" | "snk" | "wol";
+
+export interface ExerciseOption {
+  id: string;   // master_id
+  text: string; // text_native
+}
+
+/** GET /api/v1/exercises/random/?language_code=mey */
+export interface ExerciseQuestion {
+  question_id: string;
+  language_code: LanguageCode;
+  prompt: string;            // texte arabe
+  prompt_language: string;   // "ar"
+  level: string;             // word | phrase | sentence
+  category: string;
+  options: ExerciseOption[];
+}
+
+/** POST /api/v1/exercises/check/ */
+export interface CheckAnswerRequest {
+  question_id: string;
+  selected_id: string;
+}
+
+export interface CheckAnswerResponse {
+  correct: boolean;
+  question_id: string;
+  selected_id: string;
+  correct_answer: { id: string; text: string };
+  translations: { arabic: string; french: string; english: string };
+}
+===== api/demo.ts =====
+// Mode démo : reproduit le comportement de RandomExerciseView / CheckAnswerView
+// avec un échantillon local, quand le backend n'est pas lancé.
+import data from "../data/demo.json";
+import type {
+  CheckAnswerRequest,
+  CheckAnswerResponse,
+  ExerciseQuestion,
+  LanguageCode,
+} from "./types";
+
+interface Row {
+  id: string;
+  native: string;
+  arabic: string;
+  french: string;
+  english: string;
+  level: string;
+  category: string;
+}
+
+const rows = data as Record<LanguageCode, Row[]>;
+const byId = new Map<string, Row>();
+Object.values(rows).forEach((list) => list.forEach((r) => byId.set(r.id, r)));
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function randomExercise(language: LanguageCode): ExerciseQuestion {
+  const pool = rows[language];
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const others = pool.filter(
+    (r) => r.id !== target.id && r.native !== target.native && r.arabic !== target.arabic,
+  );
+  const sameLevel = shuffle(others.filter((r) => r.level === target.level));
+  const candidates = [...sameLevel, ...shuffle(others.filter((r) => r.level !== target.level))];
+
+  const seen = new Set([target.native]);
+  const distractors: Row[] = [];
+  for (const c of candidates) {
+    if (seen.has(c.native)) continue;
+    seen.add(c.native);
+    distractors.push(c);
+    if (distractors.length === 3) break;
+  }
+
+  return {
+    question_id: target.id,
+    language_code: language,
+    prompt: target.arabic,
+    prompt_language: "ar",
+    level: target.level,
+    category: target.category,
+    options: shuffle([target, ...distractors]).map((r) => ({ id: r.id, text: r.native })),
+  };
+}
+
+export function checkAnswer({ question_id, selected_id }: CheckAnswerRequest): CheckAnswerResponse {
+  const target = byId.get(question_id)!;
+  const selected = byId.get(selected_id);
+  const correct = selected_id === question_id || selected?.native === target.native;
+  return {
+    correct,
+    question_id,
+    selected_id,
+    correct_answer: { id: target.id, text: target.native },
+    translations: { arabic: target.arabic, french: target.french, english: target.english },
+  };
+}
+===== state/progress.tsx =====
+// Progression de l'apprenant, gardée dans le navigateur (localStorage).
+// Quand le backend exposera Profile / PointEvent / UserProgress, il suffira
+// de remplacer les fonctions de ce fichier par des appels API.
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import type { LanguageCode } from "../api/types";
+
+export const MAX_HEARTS = 5;
+export const XP_PER_CORRECT = 10;
+export const PERFECT_BONUS = 15;
+
+export interface ProgressState {
+  name: string;
+  language: LanguageCode | null;
+  xp: number;
+  streak: number;
+  lastActiveDay: string | null;        // AAAA-MM-JJ
+  activeDays: string[];                // 30 derniers jours d'activité
+  dailyGoal: number;
+  dailyXp: Record<string, number>;     // XP par jour
+  completed: Partial<Record<LanguageCode, number>>; // nb de leçons terminées par langue
+  answered: number;
+  correct: number;
+}
+
+const STORAGE_KEY = "maurilingo:progress:v1";
+
+const initialState: ProgressState = {
+  name: "Apprenant",
+  language: null,
+  xp: 0,
+  streak: 0,
+  lastActiveDay: null,
+  activeDays: [],
+  dailyGoal: 50,
+  dailyXp: {},
+  completed: {},
+  answered: 0,
+  correct: 0,
+};
+
+export function today(d = new Date()): string {
+  const off = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - off).toISOString().slice(0, 10);
+}
+function dayDiff(a: string, b: string) {
+  return Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+}
+
+function load(): ProgressState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return initialState;
+    const s = { ...initialState, ...JSON.parse(raw) } as ProgressState;
+    // La série est perdue si un jour entier a été manqué.
+    if (s.lastActiveDay && dayDiff(s.lastActiveDay, today()) > 1) s.streak = 0;
+    return s;
+  } catch {
+    return initialState;
+  }
+}
+
+interface LessonResult {
+  language: LanguageCode;
+  xpEarned: number;
+  answered: number;
+  correct: number;
+  passed: boolean;
+  lessonIndex: number;
+}
+
+interface ProgressApi {
+  state: ProgressState;
+  todayXp: number;
+  setLanguage: (code: LanguageCode) => void;
+  setName: (name: string) => void;
+  setDailyGoal: (goal: number) => void;
+  recordLesson: (r: LessonResult) => void;
+  reset: () => void;
+}
+
+const Ctx = createContext<ProgressApi | null>(null);
+
+export function ProgressProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<ProgressState>(load);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      /* stockage indisponible (navigation privée) : on reste en mémoire */
+    }
+  }, [state]);
+
+  const setLanguage = useCallback((code: LanguageCode) => setState((s) => ({ ...s, language: code })), []);
+  const setName = useCallback((name: string) => setState((s) => ({ ...s, name })), []);
+  const setDailyGoal = useCallback((dailyGoal: number) => setState((s) => ({ ...s, dailyGoal })), []);
+  const reset = useCallback(() => setState(initialState), []);
+
+  const recordLesson = useCallback((r: LessonResult) => {
+    setState((s) => {
+      const d = today();
+      let streak = s.streak;
+      if (s.lastActiveDay !== d) {
+        streak = s.lastActiveDay && dayDiff(s.lastActiveDay, d) === 1 ? s.streak + 1 : 1;
+      }
+      const done = s.completed[r.language] ?? 0;
+      return {
+        ...s,
+        xp: s.xp + r.xpEarned,
+        streak,
+        lastActiveDay: d,
+        activeDays: Array.from(new Set([...s.activeDays, d])).slice(-30),
+        dailyXp: { ...s.dailyXp, [d]: (s.dailyXp[d] ?? 0) + r.xpEarned },
+        completed: {
+          ...s.completed,
+          // On ne débloque la leçon suivante que si la leçon courante est réussie.
+          [r.language]: r.passed && r.lessonIndex >= done ? r.lessonIndex + 1 : done,
+        },
+        answered: s.answered + r.answered,
+        correct: s.correct + r.correct,
+      };
+    });
+  }, []);
+
+  const value = useMemo<ProgressApi>(
+    () => ({
+      state,
+      todayXp: state.dailyXp[today()] ?? 0,
+      setLanguage,
+      setName,
+      setDailyGoal,
+      recordLesson,
+      reset,
+    }),
+    [state, setLanguage, setName, setDailyGoal, recordLesson, reset],
+  );
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useProgress() {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error("useProgress doit être utilisé dans <ProgressProvider>");
+  return ctx;
+}
+===== state/languages.ts =====
+import type { LanguageCode } from "../api/types";
+
+export interface LanguageInfo {
+  code: LanguageCode;
+  name: string;
+  nativeName: string;
+  short: string;
+  description: string;
+  color: string;
+  /** Sens d'écriture du texte natif (le hassaniya est écrit en alphabet arabe dans les données). */
+  dir: "rtl" | "ltr";
+}
+
+// Codes identiques à LanguageCode dans content/models.py
+export const LANGUAGES: LanguageInfo[] = [
+  {
+    code: "mey",
+    name: "Hassaniya",
+    nativeName: "الحسانية",
+    short: "حس",
+    description: "L'arabe dialectal parlé dans toute la Mauritanie",
+    color: "var(--green)",
+    dir: "rtl",
+  },
+  {
+    code: "fuc",
+    name: "Pulaar",
+    nativeName: "Pulaar",
+    short: "PU",
+    description: "Langue peule de la vallée du fleuve Sénégal",
+    color: "var(--gold-dark)",
+    dir: "ltr",
+  },
+  {
+    code: "snk",
+    name: "Soninké",
+    nativeName: "Sooninkanxanne",
+    short: "SO",
+    description: "Langue du Guidimakha et de l'empire du Ghana",
+    color: "var(--red)",
+    dir: "ltr",
+  },
+  {
+    code: "wol",
+    name: "Wolof",
+    nativeName: "Wolof",
+    short: "WO",
+    description: "Parlé au sud-ouest, de Rosso à Nouakchott",
+    color: "var(--green-deep)",
+    dir: "ltr",
+  },
+];
+
+export const getLanguage = (code: LanguageCode) =>
+  LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
+
+// Parcours : 4 unités de 5 leçons (les leçons côté backend ne sont pas encore exposées par l'API).
+export const LESSONS_PER_UNIT = 5;
+export const QUESTIONS_PER_LESSON = 8;
+export const UNITS = [
+  { title: "Premiers pas", subtitle: "Mots et expressions du quotidien", tone: "green" },
+  { title: "Conversations", subtitle: "Comprendre des phrases courtes", tone: "gold" },
+  { title: "Culture & société", subtitle: "Phrases plus riches", tone: "red" },
+  { title: "Maîtrise", subtitle: "Révisions et défis", tone: "deep" },
+] as const;
+export const TOTAL_LESSONS = UNITS.length * LESSONS_PER_UNIT;
+===== pages/Learn.tsx =====
+import { Navigate, useNavigate } from "react-router-dom";
+import { useProgress } from "../state/progress";
+import { getLanguage, LESSONS_PER_UNIT, UNITS } from "../state/languages";
+import { useApiMode } from "../components/Layout";
+import { Check, Lock, Star, Trophy } from "../components/Icons";
+
+// Décalage horizontal des nœuds pour dessiner un chemin sinueux.
+const OFFSETS = [0, 44, 70, 44, 0, -44, -70, -44];
+
+export default function Learn() {
+  const { state, todayXp } = useProgress();
+  const navigate = useNavigate();
+  const mode = useApiMode();
+  if (!state.language) return <Navigate to="/" replace />;
+
+  const lang = getLanguage(state.language);
+  const done = state.completed[lang.code] ?? 0;
+  const goalPct = Math.min(100, Math.round((todayXp / state.dailyGoal) * 100));
+
+  return (
+    <main className="page">
+      {mode === "demo" && (
+        <div className="notice" role="status" style={{ marginBottom: 14 }}>
+          <span>⚠️</span>
+          <span>
+            Mode démo : le serveur Django ne répond pas, les exercices viennent d'un échantillon local.
+            Lance <code>python manage.py runserver</code> pour utiliser la vraie base.
+          </span>
+        </div>
+      )}
+
+      <div className="card" style={{ padding: "14px 16px", display: "flex", gap: 14, alignItems: "center" }}>
+        <span style={{ color: "var(--gold-dark)" }}><Trophy size={34} /></span>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15 }}>
+            <span>Objectif du jour</span>
+            <span style={{ color: "var(--ink-soft)" }}>{Math.min(todayXp, state.dailyGoal)} / {state.dailyGoal} XP</span>
+          </div>
+          <div className="goal-bar"><div style={{ width: `${goalPct}%` }} /></div>
+        </div>
+      </div>
+
+      {UNITS.map((unit, u) => {
+        const first = u * LESSONS_PER_UNIT;
+        return (
+          <section key={unit.title} aria-label={`Unité ${u + 1}`}>
+            <div className={`unit-header unit-${unit.tone}`}>
+              <div>
+                <p style={{ margin: 0, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                  Unité {u + 1} · {lang.name}
+                </p>
+                <h2>{unit.title}</h2>
+                <p>{unit.subtitle}</p>
+              </div>
+            </div>
+            <div className="path">
+              {Array.from({ length: LESSONS_PER_UNIT }, (_, i) => {
+                const idx = first + i;
+                const status = idx < done ? "done" : idx === done ? "current" : "locked";
+                const isTrophy = i === LESSONS_PER_UNIT - 1;
+                return (
+                  <div key={idx} className="node-wrap" style={{ transform: `translateX(${OFFSETS[idx % OFFSETS.length]}px)` }}>
+                    {status === "current" && <span className="start-bubble">COMMENCER</span>}
+                    <button
+                      className={`node ${status}`}
+                      disabled={status === "locked"}
+                      onClick={() => navigate(`/lecon/${idx}`)}
+                      aria-label={`Leçon ${idx + 1}${status === "locked" ? " (verrouillée)" : status === "done" ? " (terminée)" : ""}`}
+                    >
+                      {status === "locked" ? <Lock /> : status === "done" ? <Check /> : isTrophy ? <Trophy /> : <Star />}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </main>
+  );
+}
+===== pages/Lesson.tsx =====
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { ApiError, checkAnswer, fetchRandomExercise } from "../api/client";
+import type { CheckAnswerResponse, ExerciseQuestion, LanguageCode } from "../api/types";
+import { getLanguage, QUESTIONS_PER_LESSON } from "../state/languages";
+import { MAX_HEARTS, PERFECT_BONUS, useProgress, XP_PER_CORRECT } from "../state/progress";
+import { Bolt, Check, Cross, Emblem, Heart, Target } from "../components/Icons";
+
+const LEVEL_LABEL: Record<string, string> = { word: "Mot", phrase: "Expression", sentence: "Phrase", paragraph: "Paragraphe" };
+const PRAISE = ["Excellent !", "Bravo !", "Parfait !", "Bien joué !", "Super !"];
+
+type Phase = "loading" | "answering" | "feedback" | "finished" | "error";
+
+/** Récupère une question jamais vue dans cette leçon (quelques essais, puis on accepte un doublon). */
+async function fetchFresh(lang: LanguageCode, seen: Set<string>) {
+  let q = await fetchRandomExercise(lang);
+  for (let i = 0; i < 3 && seen.has(q.question_id); i++) q = await fetchRandomExercise(lang);
+  return q;
+}
+
+export default function Lesson() {
+  const { index } = useParams();
+  const lessonIndex = Number(index ?? 0);
+  const navigate = useNavigate();
+  const { state, recordLesson } = useProgress();
+  const language = state.language;
+
+  const [phase, setPhase] = useState<Phase>("loading");
+  const [question, setQuestion] = useState<ExerciseQuestion | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [result, setResult] = useState<CheckAnswerResponse | null>(null);
+  const [hearts, setHearts] = useState(MAX_HEARTS);
+  const [solved, setSolved] = useState(0);
+  const [answered, setAnswered] = useState(0);
+  const [mistakes, setMistakes] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [error, setError] = useState("");
+  const [shake, setShake] = useState(false);
+
+  const seen = useRef(new Set<string>());
+  const freshCount = useRef(0);
+  const retryQueue = useRef<ExerciseQuestion[]>([]); // questions ratées, reposées plus tard
+  const prefetch = useRef<Promise<ExerciseQuestion> | null>(null);
+  const recorded = useRef(false);
+
+  const loadNext = useCallback(async () => {
+    if (!language) return;
+    setSelected(null);
+    setResult(null);
+    try {
+      let next: ExerciseQuestion | undefined;
+      if (freshCount.current < QUESTIONS_PER_LESSON) {
+        next = await (prefetch.current ?? fetchFresh(language, seen.current));
+        prefetch.current = null;
+        freshCount.current += 1;
+      } else {
+        next = retryQueue.current.shift();
+      }
+      if (!next) return;
+      seen.current.add(next.question_id);
+      setQuestion(next);
+      setPhase("answering");
+      // Pré-charge la question suivante pendant que l'élève réfléchit.
+      if (freshCount.current < QUESTIONS_PER_LESSON) prefetch.current = fetchFresh(language, seen.current);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Impossible de charger l'exercice.");
+      setPhase("error");
+    }
+  }, [language]);
+
+  // Garde : en mode StrictMode (dev), React exécute les effets deux fois.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    loadNext();
+  }, [loadNext]);
+
+  const onCheck = useCallback(async () => {
+    if (!question || !selected || phase !== "answering") return;
+    setPhase("loading");
+    try {
+      const res = await checkAnswer({ question_id: question.question_id, selected_id: selected });
+      setResult(res);
+      setAnswered((n) => n + 1);
+      if (res.correct) {
+        setSolved((n) => n + 1);
+        setCombo((c) => c + 1);
+      } else {
+        setHearts((h) => h - 1);
+        setMistakes((m) => m + 1);
+        setCombo(0);
+        retryQueue.current.push(question);
+        setShake(true);
+        setTimeout(() => setShake(false), 400);
+      }
+      setPhase("feedback");
+    } catch {
+      setError("La vérification a échoué. Réessaie.");
+      setPhase("answering");
+    }
+  }, [question, selected, phase]);
+
+  const finished = solved >= QUESTIONS_PER_LESSON || hearts <= 0;
+
+  const onContinue = useCallback(() => {
+    if (finished) setPhase("finished");
+    else loadNext();
+  }, [finished, loadNext]);
+
+  // Enregistre le résultat une seule fois.
+  useEffect(() => {
+    if (phase !== "finished" || recorded.current || !language) return;
+    recorded.current = true;
+    const passed = hearts > 0;
+    const xpEarned = solved * XP_PER_CORRECT + (passed && mistakes === 0 ? PERFECT_BONUS : 0);
+    recordLesson({ language, xpEarned, answered, correct: solved, passed, lessonIndex });
+  }, [phase, hearts, solved, mistakes, answered, language, lessonIndex, recordLesson]);
+
+  // Raccourcis clavier : 1-4 pour choisir, Entrée pour vérifier / continuer.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (phase === "answering" && question) {
+        const n = Number(e.key);
+        if (n >= 1 && n <= question.options.length) setSelected(question.options[n - 1].id);
+        if (e.key === "Enter") onCheck();
+      } else if (phase === "feedback" && e.key === "Enter") {
+        onContinue();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, question, onCheck, onContinue]);
+
+  if (!language) return <Navigate to="/" replace />;
+  const lang = getLanguage(language);
+
+  // ---------- Écran de fin ----------
+  if (phase === "finished") {
+    const passed = hearts > 0;
+    const accuracy = answered ? Math.round((solved / answered) * 100) : 0;
+    const xpEarned = solved * XP_PER_CORRECT + (passed && mistakes === 0 ? PERFECT_BONUS : 0);
+    return (
+      <div className={`result ${passed ? "" : "fail"}`}>
+        <Emblem size={110} color={passed ? "var(--gold)" : "var(--red)"} />
+        <h1>{passed ? (mistakes === 0 ? "Leçon parfaite !" : "Leçon terminée !") : "Plus de cœurs…"}</h1>
+        <p>{passed ? `Tu progresses en ${lang.name}. Continue comme ça !` : "Pas grave, chaque erreur t'apprend quelque chose. Réessaie !"}</p>
+        <div className="result-stats">
+          <div className="rstat gold"><div className="lbl">XP gagnés</div><div className="val"><Bolt /> {xpEarned}</div></div>
+          <div className="rstat green"><div className="lbl">Précision</div><div className="val"><Target /> {accuracy}%</div></div>
+          <div className="rstat red"><div className="lbl">Cœurs</div><div className="val"><Heart /> {Math.max(hearts, 0)}</div></div>
+        </div>
+        <div className="result-actions">
+          <button className="btn block" onClick={() => navigate("/apprendre")}>Continuer</button>
+          {!passed && (
+            <button className="btn ghost block" onClick={() => navigate(0)}>Réessayer</button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const progressPct = (solved / QUESTIONS_PER_LESSON) * 100;
+  const isFeedback = phase === "feedback" && result;
+  const optionDir = lang.dir;
+
+  return (
+    <div className="lesson">
+      <div className="flag-stripe" />
+      <div className="lesson-top">
+        <button className="icon-btn" onClick={() => navigate("/apprendre")} aria-label="Quitter la leçon">
+          <Cross size={26} />
+        </button>
+        <div className="progress" role="progressbar" aria-valuenow={solved} aria-valuemin={0} aria-valuemax={QUESTIONS_PER_LESSON}>
+          <div style={{ width: `${Math.max(progressPct, 3)}%` }} />
+        </div>
+        <span className="stat hearts" aria-label={`${hearts} cœurs restants`}><Heart size={26} /> {hearts}</span>
+      </div>
+
+      <main className="lesson-body">
+        {phase === "error" ? (
+          <div className="center" style={{ textAlign: "center", gap: 16 }}>
+            <div className="notice error">{error}</div>
+            <button className="btn" onClick={() => { setPhase("loading"); loadNext(); }}>Réessayer</button>
+          </div>
+        ) : !question ? (
+          <div className="center"><div className="spinner" aria-label="Chargement" /></div>
+        ) : (
+          <>
+            {combo >= 3 && <div className="combo">🔥 {combo} BONNES RÉPONSES D'AFFILÉE</div>}
+            <h2>Comment dit-on cela en {lang.name} ?</h2>
+
+            <div className="prompt-row">
+              <div className="prompt-avatar"><Emblem size={44} /></div>
+              <div className="prompt-bubble">
+                <div className="ar" dir="rtl" lang="ar">{question.prompt}</div>
+                <div className="prompt-meta">
+                  {question.level && <span className="tag">{LEVEL_LABEL[question.level] ?? question.level}</span>}
+                  {question.category && <span className="tag gold">{question.category}</span>}
+                </div>
+              </div>
+            </div>
+
+            <div className={`options ${shake ? "shake" : ""}`} role="radiogroup" aria-label="Réponses possibles">
+              {question.options.map((opt, i) => {
+                let cls = "";
+                if (isFeedback) {
+                  if (opt.id === result.correct_answer.id || opt.text === result.correct_answer.text) cls = "correct";
+                  else if (opt.id === selected) cls = "wrong";
+                } else if (opt.id === selected) cls = "selected";
+                return (
+                  <button
+                    key={opt.id}
+                    role="radio"
+                    aria-checked={opt.id === selected}
+                    className={`option ${cls}`}
+                    disabled={phase !== "answering"}
+                    onClick={() => setSelected(opt.id)}
+                  >
+                    <span className="key">{i + 1}</span>
+                    <span className={`text ${optionDir === "rtl" ? "ar" : ""}`} dir={optionDir}>{opt.text}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </main>
+
+      <footer className={`lesson-foot ${isFeedback ? (result.correct ? "ok" : "ko") : ""}`}>
+        <div className="foot-inner">
+          {isFeedback ? (
+            <>
+              <div className="feedback" aria-live="polite">
+                <span className="badge" style={{ color: result.correct ? "var(--green)" : "var(--red)" }}>
+                  {result.correct ? <Check size={34} /> : <Cross size={30} />}
+                </span>
+                <div>
+                  <h3>{result.correct ? PRAISE[answered % PRAISE.length] : "Bonne réponse :"}</h3>
+                  {!result.correct && (
+                    <p className={optionDir === "rtl" ? "ar" : ""} dir={optionDir} style={{ fontSize: 17 }}>
+                      {result.correct_answer.text}
+                    </p>
+                  )}
+                  {result.translations.french && <p>Français : {result.translations.french}</p>}
+                </div>
+              </div>
+              <button className={`btn ${result.correct ? "" : "red"}`} onClick={onContinue} autoFocus>
+                Continuer
+              </button>
+            </>
+          ) : (
+            <>
+              <button className="btn ghost" onClick={() => { if (question) { retryQueue.current.push(question); loadNext(); } }} disabled={phase !== "answering" || freshCount.current >= QUESTIONS_PER_LESSON}>
+                Passer
+              </button>
+              <button className="btn" onClick={onCheck} disabled={!selected || phase !== "answering"}>
+                Vérifier
+              </button>
+            </>
+          )}
+        </div>
+      </footer>
+    </div>
+  );
+}
+===== pages/Languages.tsx =====
+import { useNavigate } from "react-router-dom";
+import { LANGUAGES } from "../state/languages";
+import { useProgress } from "../state/progress";
+import { Emblem } from "../components/Icons";
+import type { LanguageCode } from "../api/types";
+
+function LanguageGrid({ onPick }: { onPick: (c: LanguageCode) => void }) {
+  const { state } = useProgress();
+  return (
+    <div className="lang-grid">
+      {LANGUAGES.map((l) => (
+        <button
+          key={l.code}
+          className={`card lang-card ${state.language === l.code ? "selected" : ""}`}
+          onClick={() => onPick(l.code)}
+        >
+          <span className={`lang-badge ${l.dir === "rtl" ? "ar" : ""}`} style={{ background: l.color }}>
+            {l.short}
+          </span>
+          <span>
+            <h3>{l.name}</h3>
+            <p>{l.description}</p>
+            <p className={`native ${l.dir === "rtl" ? "ar" : ""}`} dir={l.dir}>
+              {l.nativeName}
+              {state.completed[l.code] ? ` · ${state.completed[l.code]} leçon(s)` : ""}
+            </p>
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Écran d'accueil : présentation + choix de la première langue. */
+export function Welcome() {
+  const { setLanguage } = useProgress();
+  const navigate = useNavigate();
+  return (
+    <div className="app-shell" style={{ background: "#fff" }}>
+      <section className="hero">
+        <Emblem size={84} />
+        <h1>Mauri<span>Lingo</span></h1>
+        <p>Apprends le hassaniya, le pulaar, le soninké et le wolof, quelques minutes par jour.</p>
+      </section>
+      <main className="page" style={{ paddingBottom: 40 }}>
+        <h2 className="section-title">Quelle langue veux-tu apprendre ?</h2>
+        <LanguageGrid
+          onPick={(c) => {
+            setLanguage(c);
+            navigate("/apprendre");
+          }}
+        />
+        <p style={{ color: "var(--ink-soft)", fontWeight: 600, fontSize: 14, marginTop: 24, textAlign: "center" }}>
+          Les questions sont posées en arabe : tu choisis la bonne traduction dans la langue apprise.
+        </p>
+      </main>
+    </div>
+  );
+}
+
+/** Page "Langues" accessible depuis la navigation. */
+export default function Languages() {
+  const { setLanguage } = useProgress();
+  const navigate = useNavigate();
+  return (
+    <main className="page">
+      <h2 className="section-title" style={{ marginTop: 6 }}>Choisis ta langue</h2>
+      <LanguageGrid
+        onPick={(c) => {
+          setLanguage(c);
+          navigate("/apprendre");
+        }}
+      />
+    </main>
+  );
+}
+===== App.tsx =====
+import { Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import Languages, { Welcome } from "./pages/Languages";
+import Learn from "./pages/Learn";
+import Lesson from "./pages/Lesson";
+import Profile from "./pages/Profile";
+import { useProgress } from "./state/progress";
+
+export default function App() {
+  const { state } = useProgress();
+  return (
+    <Routes>
+      <Route path="/" element={state.language ? <Navigate to="/apprendre" replace /> : <Welcome />} />
+      <Route element={<Layout />}>
+        <Route path="/apprendre" element={<Learn />} />
+        <Route path="/langues" element={<Languages />} />
+        <Route path="/profil" element={<Profile />} />
+      </Route>
+      {/* La leçon s'affiche en plein écran, sans barre de navigation */}
+      <Route path="/lecon/:index" element={<Lesson />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
