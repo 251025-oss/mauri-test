@@ -1,61 +1,107 @@
-import { useProgress, today } from "../state/progress";
-import { getLanguage, LANGUAGES, TOTAL_LESSONS } from "../state/languages";
-import { LangBadge } from "../components/Layout";
+import { useNavigate } from "react-router-dom";
+import { CATEGORIES, NIVEAUX, parcours } from "../state/base";
+import { today, useProgress } from "../state/progress";
 import { Bolt, Flame, Target, Trophy } from "../components/Icons";
+import { GraphiquePrecision, GraphiqueXp } from "../components/Graphiques";
 
-const DAY_LETTERS = ["D", "L", "M", "M", "J", "V", "S"];
 const GOALS = [
   { xp: 20, label: "Tranquille" },
   { xp: 50, label: "Régulier" },
   { xp: 100, label: "Sérieux" },
   { xp: 200, label: "Intense" },
 ];
+const DAYS = 14;
+
+/** Les 14 derniers jours, du plus ancien au plus récent. */
+function derniersJours() {
+  return Array.from({ length: DAYS }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (DAYS - 1 - i));
+    return { key: today(d), label: `${d.getDate()}/${d.getMonth() + 1}` };
+  });
+}
 
 export default function Profile() {
-  const { state, todayXp, setName, setDailyGoal, reset } = useProgress();
+  const { user, state, todayXp, logout, setNiveau, setDailyGoal, reset } = useProgress();
+  const navigate = useNavigate();
+  const niveau = state.niveau ?? 1;
+  const lecons = parcours(niveau);
+  const done = state.completed[String(niveau) as "1" | "2"] ?? 0;
   const accuracy = state.answered ? Math.round((state.correct / state.answered) * 100) : 0;
   const lessonsDone = Object.values(state.completed).reduce((a, b) => a + (b ?? 0), 0);
 
-  // 7 derniers jours
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - (6 - i));
-    const key = today(d);
-    return { key, letter: DAY_LETTERS[d.getDay()], on: state.activeDays.includes(key) };
+  const jours = derniersJours();
+  const xpParJour = jours.map((j) => ({ label: j.label, v: state.daily[j.key]?.xp ?? 0 }));
+  const precisionParJour = jours.map((j) => {
+    const s = state.daily[j.key];
+    return { label: j.label, v: s && s.answered ? Math.round((s.correct / s.answered) * 100) : null };
   });
+  const totalJours = Object.keys(state.daily).length;
 
   return (
     <main className="page">
       <div className="card profile-head">
-        <div className="avatar">{(state.name || "A").charAt(0).toUpperCase()}</div>
+        <div className="avatar">{(user ?? "A").charAt(0).toUpperCase()}</div>
         <div style={{ flex: 1 }}>
-          <input value={state.name} onChange={(e) => setName(e.target.value)} aria-label="Ton prénom" maxLength={30} />
-          <p style={{ margin: "6px 0 0", color: "var(--ink-soft)", fontSize: 14 }}>
-            {state.language ? `Apprend le ${getLanguage(state.language).name}` : "Aucune langue choisie"}
-          </p>
+          <div style={{ fontSize: 20 }}>{user}</div>
+          <p style={{ margin: "6px 0 0", color: "var(--ink-soft)", fontSize: 14 }}>Niveau {niveau} · Linguini</p>
         </div>
+        <button className="btn ghost" onClick={logout}>Déconnexion</button>
       </div>
 
       <h2 className="section-title">Statistiques</h2>
       <div className="stat-grid">
         <div className="card stat-card"><span style={{ color: "#f08a00" }}><Flame size={30} /></span><div><b>{state.streak}</b><span>Jours de série</span></div></div>
         <div className="card stat-card"><span style={{ color: "var(--gold-dark)" }}><Bolt size={30} /></span><div><b>{state.xp}</b><span>XP au total</span></div></div>
-        <div className="card stat-card"><span style={{ color: "var(--green)" }}><Trophy size={30} /></span><div><b>{lessonsDone}</b><span>Leçons terminées</span></div></div>
-        <div className="card stat-card"><span style={{ color: "var(--red)" }}><Target size={30} /></span><div><b>{accuracy}%</b><span>Précision</span></div></div>
+        <div className="card stat-card"><span style={{ color: "var(--green)" }}><Trophy size={30} /></span><div><b>{lessonsDone}</b><span>Leçons réussies</span></div></div>
+        <div className="card stat-card"><span style={{ color: "var(--red)" }}><Target size={30} /></span><div><b>{accuracy}%</b><span>Précision globale</span></div></div>
       </div>
 
-      <h2 className="section-title">Cette semaine</h2>
+      <h2 className="section-title">Évolution · 14 derniers jours</h2>
       <div className="card" style={{ padding: 16 }}>
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <span>Aujourd'hui</span>
-          <span style={{ color: "var(--ink-soft)" }}>{todayXp} / {state.dailyGoal} XP</span>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
+          <b>XP par jour</b>
+          <span style={{ color: "var(--ink-soft)", fontSize: 14 }}>Objectif {state.dailyGoal} XP · aujourd'hui {todayXp}</span>
         </div>
-        <div className="goal-bar"><div style={{ width: `${Math.min(100, (todayXp / state.dailyGoal) * 100)}%` }} /></div>
-        <div className="week">
-          {week.map((d) => (
-            <div key={d.key}>{d.letter}<div className={`dot ${d.on ? "on" : ""}`}>{d.on ? <Flame size={16} /> : null}</div></div>
-          ))}
-        </div>
+        <GraphiqueXp labels={jours.map((j) => j.label)} xp={xpParJour.map((x) => x.v)} objectif={state.dailyGoal} />
+        {totalJours === 0 && <p style={{ color: "var(--ink-soft)", fontSize: 14, textAlign: "center" }}>Termine une leçon pour voir ta progression ici.</p>}
+      </div>
+      <div className="card" style={{ padding: 16, marginTop: 14 }}>
+        <b>Précision par jour</b>
+        <GraphiquePrecision labels={jours.map((j) => j.label)} precision={precisionParJour.map((x) => x.v)} />
+      </div>
+
+      <h2 className="section-title">Progression · Niveau {niveau}</h2>
+      <div className="card" style={{ padding: "6px 16px" }}>
+        {CATEGORIES.map((c, i) => {
+          const liste = lecons.map((l, idx) => ({ l, idx })).filter(({ l }) => l.type === c.type);
+          const fait = liste.filter(({ idx }) => idx < done).length;
+          return (
+            <div key={c.type} style={{ padding: "12px 0", borderTop: i ? "2px solid var(--line)" : 0 }}>
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <span>{c.label}</span>
+                <span style={{ color: "var(--ink-soft)", fontSize: 14 }}>{fait}/{liste.length}</span>
+              </div>
+              <div className="goal-bar" style={{ height: 10, marginTop: 6 }}>
+                <div style={{ width: `${(fait / liste.length) * 100}%`, background: "var(--green)" }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <h2 className="section-title">Niveau</h2>
+      <div className="stat-grid">
+        {NIVEAUX.map((n) => (
+          <button
+            key={n.value}
+            className={`card stat-card ${niveau === n.value ? "lang-card selected" : ""}`}
+            style={{ textAlign: "left", fontFamily: "inherit" }}
+            onClick={() => { setNiveau(n.value); navigate("/apprendre"); }}
+          >
+            <div><b style={{ fontSize: 17 }}>{n.label}</b><span>{n.value === 1 ? "Débutant" : "Intermédiaire"}</span></div>
+          </button>
+        ))}
       </div>
 
       <h2 className="section-title">Objectif quotidien</h2>
@@ -72,30 +118,11 @@ export default function Profile() {
         ))}
       </div>
 
-      <h2 className="section-title">Mes langues</h2>
-      <div className="card" style={{ padding: "6px 16px" }}>
-        {LANGUAGES.map((l, i) => {
-          const done = state.completed[l.code] ?? 0;
-          return (
-            <div key={l.code} style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 0", borderTop: i ? "2px solid var(--line)" : 0 }}>
-              <LangBadge code={l.code} size={36} />
-              <div style={{ flex: 1 }}>
-                <div>{l.name}</div>
-                <div className="goal-bar" style={{ height: 10, marginTop: 6 }}>
-                  <div style={{ width: `${(done / TOTAL_LESSONS) * 100}%`, background: "var(--green)" }} />
-                </div>
-              </div>
-              <span style={{ color: "var(--ink-soft)", fontSize: 14 }}>{done}/{TOTAL_LESSONS}</span>
-            </div>
-          );
-        })}
-      </div>
-
       <div style={{ textAlign: "center", marginTop: 30 }}>
         <button
           className="btn ghost"
           style={{ color: "var(--red)" }}
-          onClick={() => { if (window.confirm("Effacer toute ta progression ?")) reset(); }}
+          onClick={() => { if (window.confirm("Effacer ta progression ?")) reset(); }}
         >
           Réinitialiser la progression
         </button>
