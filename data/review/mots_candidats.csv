@@ -1,0 +1,333 @@
+﻿language_code;theme_code;ordre_theme;theme_fr;mot_pulaar;occurrences;exemple_pulaar;exemple_arabe;prononciation_arabe_a_fournir;traduction_arabe_a_fournir;statut
+fuc;FUC-TH01;1;Salutations et présentations;mbe;4;Jamma á njool, mbe nani?;وعليكم السلام، كيف حالك؟;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;ɗoo;2;Baaba am no ɗoo.;أبي هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;jamma;2;Jamma á njool!;السلام عليكم (تحية الوقت)!;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;njool;2;Jamma á njool!;السلام عليكم (تحية الوقت)!;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;nani;2;Jamma á njool, mbe nani?;وعليكم السلام، كيف حالك؟;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;yetto;2;Mbe yetto-daa?;ما اسم عائلتك (كنتيتك)؟;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;selli;2;Ada selli?;هل أنت بصحة جيدة؟;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;ahmad;1;Innde am ko Ahmad.;اسمي أحمد;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;nouakchott;1;Mi iwi ko Nouakchott.;أنا من نواكشوط;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;arde;1;Hee minnam, arde ɗoo.;يا أخي الصغير، تعال هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;daa;1;Mbe yetto-daa?;ما اسم عائلتك (كنتيتك)؟;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;ada;1;Ada selli?;هل أنت بصحة جيدة؟;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;alhamdullilah;1;Mbe selli, alhamdullilah.;أنا بخير، الحمد لله.;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;mbo;1;Mbe yaha, mbo nani.;أنا ذاهب، إلى اللقاء.;;;A_valider_locuteur_natif
+fuc;FUC-TH01;1;Salutations et présentations;yaha;1;Mbe yaha, mbo nani.;أنا ذاهب، إلى اللقاء.;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;ɗoo;2;Jee-go’o no ɗoo.;ستة هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;sanne;2;Heewi sanne.;كثير جداً;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;gorko;2;Ngal ko gorko.;هذا رجل;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;yidi;2;Seedage tan mi yidi.;أريد قليلاً فقط;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;moyyi;1;Ɗuum ko moyyi.;ذلك جيد;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;andi;1;Mi andi ɗuum.;أنا أعرف ذلك;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;ñaamde;1;Mi yidi ñaamde seedage.;أريد الأكل قليلاً;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;addu;1;Addu go'o e ɗiɗi.;أحضر واحداً واثنين.;;;A_valider_locuteur_natif
+fuc;FUC-TH02;2;Nombres et quantités;ɗum;1;Am tati, ɗum heewi.;خذ ثلاثة، هذا كثير.;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;ɗuum;3;Yi'de ɗuum.;رؤية ذلك;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;jooni;3;Daanade jooni.;نَم الآن;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;ɗoo;3;Gollude ɗoo.;العمل هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;nji;3;Mbe nji-mi nyaamde.;أريد أن آكل.;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;baaba;2;Wallude baaba maa.;ساعد أباك;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;maa;2;Wallude baaba maa.;ساعد أباك;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;minnam;1;Nande minnam.;اسمع أخي الصغير;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;fajiri;1;Fina fajiri.;استيقظ صباحاً;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;galle;1;Yahde to galle.;اذهب إلى البيت;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;fof;1;Lootade kikiide fof.;الاغتسال كل مساء;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;kikiide;1;Lootade kikiide fof.;الاغتسال كل مساء;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;jam;1;Wiide jam tan.;"قول ""بخير فقط""";;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;tan;1;Wiide jam tan.;"قول ""بخير فقط""";;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;alaa;1;Mi hulde alaa.;أنا لا أخاف;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;jullere;1;Joodade e jullere.;اجلس على الكرسي;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;yeeso;1;Darade yeeso am.;قف أمامي;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;deftere;1;Nanngude deftere maa.;أمسك كتابك;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;andi;1;Mi andi gorko oo.;أعرف هذا الرجل;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;gorko;1;Mi andi gorko oo.;أعرف هذا الرجل;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;innde;1;Mi winndude innde am.;أنا أكتب اسمي;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;nyaamde;1;Mbe nji-mi nyaamde.;أريد أن آكل.;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;mbe;1;Mbe nji-mi nyaamde.;أريد أن آكل.;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;nyaamen;1;Ar nyaamen!;تعال لنأكل!;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;jaay;1;Wallam, jaay-am.;ساعدني يا أخي.;;;A_valider_locuteur_natif
+fuc;FUC-TH03;3;Verbes de mouvement et de sens;wallam;1;Wallam, jaay-am.;ساعدني يا أخي.;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;galle;4;Caggal galle.;خلف البيت;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;yahde;2;Yahde to.;اذهب هناك;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;moyyi;2;Ɗoo no moyyi.;هنا جيد;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;andi;2;Tigi, mi andi.;بالظبط، أنا أعرف;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;njey;2;Hol to njey-daa?;من أين أنت؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;daa;2;Hol to njey-daa?;من أين أنت؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;darade;1;Darade yeeso.;قف في الأمام;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;ngennditoy;1;Honde ngennditoy?;متى نلتقي؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;mbaddaa;1;Holno mbaddaa?;كيف حالك؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;miin;1;Miin kadi.;أنا أيضاً;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;woni;1;Hombo woni ɗoo?;من هنا؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;ngyidudaa;1;Hol ko ngyidudaa?;ماذا تريد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;jooni;1;Nan jooni.;الآن الآن;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;heewi;1;Yaasi no heewi.;الخارج كثير/واسع;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;maa;1;Holto baaba maa?;أين أبوك؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;baaba;1;Holto baaba maa?;أين أبوك؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;ñaamde;1;Hanki mi ñaamde.;أمس أنا أكلت;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;yidi;1;Sabu mi yidi.;لأنني أريد;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;iwi;1;Sooko o iwi galle.;ربما هو أتى من البيت;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;futa;1;Njey-mi ko [Futa].;أنا من [فوتـا].;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;ngar;1;Hol nde ngar-daa?;متى جئت؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;nde;1;Hol nde ngar-daa?;متى جئت؟;;;A_valider_locuteur_natif
+fuc;FUC-TH04;4;Interrogation et lieu;ari;1;Mi ari ko hanki.;جئتُ أمس.;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ɗoo;2;Cewi alaa ɗoo.;لا يوجد طباشير هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;nder;2;Mago am no nder klas.;محفظتي داخل القسم;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ina;2;Ina nder booro am.;إنه داخل محفظتي.;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ɗiɗi;1;Karambol ɗiɗi.;قلمان;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;tinnitaade;1;Janngotoo tinnitaade.;الطالب يجتهد;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;sappo;1;Sa'a sappo.;الساعة العاشرة;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;maa;1;Addu deftere maa.;أحضر كتابك;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;joodade;1;Joodade e jullere.;الجلوس على الكرسي;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;dow;1;Dow taabal am.;فوق طاولتي;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ngal;1;Ommba damal ngal.;أغلق هذا الباب;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;arde;1;Jannginoo no arde.;الأستاذ قادم;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;alaa;1;Cewi alaa ɗoo.;لا يوجد طباشير هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;woodi;1;Gandal no woodi.;العلم موجود;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;famɗi;1;Kaaye oo no famɗi.;هذه الورقة صغيرة;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;badi;1;Janngirdu am no badi.;مدرستي قريبة;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;moyyi;1;Deftere am no moyyi.;كتابي جيد;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;yaasi;1;Klas am no yaasi.;قسمي في الخارج;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;tiiɗi;1;Lesson oo no tiiɗi.;هذا الدرس صعب;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;weeɓi;1;Eksame oo no weeɓi.;الامتحان سهل;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;booro;1;Ina nder booro am.;إنه داخل محفظتي.;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ɗee;1;Winndu e ɗee ɗereji.;اكتب في هذه الأوراق.;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ɗereji;1;Winndu e ɗee ɗereji.;اكتب في هذه الأوراق.;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;weli;1;Janngde nde ina weli.;الدرس ممتع (جميل).;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;nde;1;Janngde nde ina weli.;الدرس ممتع (جميل).;;;A_valider_locuteur_natif
+fuc;FUC-TH05;5;École et matériel;ndar;1;Ndar tablo o.;انظر إلى السبورة.;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;maa;5;Yeewtade lesson maa.;راجع درسك;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;deftere;4;Jogitade deftere maa.;احتفظ بكتابك;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;lesson;3;Yeewtade lesson maa.;راجع درسك;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;gollude;2;Woowde gollude.;التعود على العمل;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;jannginoo;2;Ñemmbu jannginoo.;قلّد الأستاذ;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;jooni;2;Suttude jooni.;الخروج الآن;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;damal;2;Wudditinde damal.;فتح الباب;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;klas;2;Naatde nder klas.;الدخول داخل القسم;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;fof;2;Labbinde klas fof.;تنظيف القسم كله;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;kaaye;2;Moftude kaaye fof.;جمع الأوراق كلها;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;suka;2;Semtinde suka oo.;توبيخ هذا الشاب;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;taabal;2;Itto deftere dow taabal.;انزع الكتاب من فوق الطاولة;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;ustad;2;Eey ustad.;نعم يا أستاذ.;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;sanne;1;Fekkitorde sanne.;الانتباه كثيراً;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;winndude;1;Lannude winndude.;إكمال الكتابة;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;jullere;1;Waylude jullere.;تغيير الكرسي;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;yaasi;1;Yaltude yaasi.;الخروج للخارج;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;wonaa;1;Nattirde wonaa moyyi.;التأخر ليس جيداً;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;moyyi;1;Nattirde wonaa moyyi.;التأخر ليس جيداً;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;nder;1;Naatde nder klas.;الدخول داخل القسم;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;minnam;1;Haaldude e minnam.;المحاورة مع أخي الصغير;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;;1;Puddude lesson nan.;البدء بالدرس الآن;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;waktu;1;Habbude waktu maa.;انتظر وقتك;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;gandal;1;Tinnitaade e gandal.;الاجتهاد في العلم;;;A_valider_locuteur_natif
+fuc;FUC-TH06;6;Verbes de classe et de discipline;ɗoo;1;Senndude kaaye ɗoo.;تقسيم الأوراق هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;gorko;3;Ngoral gorko.;شجاعة الرجل;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;moyyi;3;Dardal moyyi.;موقف جيد;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;ɗoo;2;Fennde alaa ɗoo.;لا يوجد كذب هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;gandal;2;Munyal ko gandal.;الصبر علم;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;janngi;2;Mi janngi teddungal.;تعلمتُ الاحترام.;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;allah;1;Barkee Allah.;بركة الله;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;janngirdu;1;Sari'a janngirdu.;نظام المدرسة;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;tinnitaade;1;Paykun tinnitaade.;الطفل يجتهد;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;alaa;1;Fennde alaa ɗoo.;لا يوجد كذب هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;gollude;1;Tiɗnaare e gollude.;المثابرة في العمل;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;heewi;1;Moyyere no heewi.;الخير كثير;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;lesson;1;Hakkilo e lesson.;التركيز في الدرس;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;haalde;1;Peeñi e haalde.;الوضوح في الكلام;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;baaba;1;Gidgol baaba e neene.;محبة الأب والأم;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;neene;1;Gidgol baaba e neene.;محبة الأب والأم;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;maa;1;Koolol am e maa.;ثقتي فيك;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;mawni;1;Jikke am no mawni.;أملي كبير;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;haal;1;Haal goonga tan.;قل الحقيقة فقط.;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;tan;1;Haal goonga tan.;قل الحقيقة فقط.;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;tiinnu;1;Tiinnu sanne.;اجتهد جداً.;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;sanne;1;Tiinnu sanne.;اجتهد جداً.;;;A_valider_locuteur_natif
+fuc;FUC-TH07;7;Comportement et valeurs;subaka;1;Mi janngi subaka o.;درستُ هذا الصباح.;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;sanne;3;Labɗo sanne.;جميل جداً;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;alaa;2;Metuɗo alaa.;لا يوجد حزين;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;fof;2;Yontere fof.;كل أسبوع;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;baaba;1;Seerii Baaba.;غضب الأب;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;janngude;1;Ina weeɓi janngude.;سهل الدراسة;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;sappo;1;Lebbi sappo.;عشرة أشهر;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;moyyere;1;Hitaande moyyere.;سنة خير;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;lesson;1;Caggal lesson.;بعد الدرس;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;ɗoo;1;Ñawɗo alaa ɗoo.;لا يوجد مريض هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;miin;1;Belɗo sanne miin.;مسرور جداً أنا;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;gollude;1;Altine mi gollude.;الاثنين أنا أعمل;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;fina;1;Bimbi mi fina.;الصباح الباكر استيقظت;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;arde;1;Futuro no arde.;المغرب قادم;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;daanade;1;Geeje mi daanade.;العشاء أنا أنام;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;badi;1;Wuro am no badi.;مدينتي قريبة;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;andi;1;Jooni mi andi fof.;الآن أنا أعرف الكل;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;yoni;1;Waktu o yoni.;الوقت حان (كفى).;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;waktu;1;Waktu o yoni.;الوقت حان (كفى).;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;janngde;1;Janngde nde gasi?;هل انتهى الدرس؟;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;gasi;1;Janngde nde gasi?;هل انتهى الدرس؟;;;A_valider_locuteur_natif
+fuc;FUC-TH08;8;État et temps;nde;1;Janngde nde gasi?;هل انتهى الدرس؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;aɗa;9;Aɗa suusi?;هل تشعر بالملل؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;miɗo;7;Miɗo weltii jooni;أشعر بتحسن الآن;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;hol;6;Hol nde puɗɗoto-ɗaa golle?;متى تبدأ العمل؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;mbele;5;Mbele ina woodi garanti?;هل هناك ضمانا ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;yiɗi;4;Aɗa yiɗi janngude?;هل تحب القراءة؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;dow;4;Ngaree, e dow jam.;تعالى ، من فضلك;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;jam;4;Ngaree, e dow jam.;تعالى ، من فضلك;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;ina;4;Mbele ina woodi garanti?;هل هناك ضمانا ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;alaa;3;Alaa towel;ليست هناك منشفة;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;ɗum;3;Mi yiɗaa ɗum;لم أكن أريد هذا;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;maa;3;Kafe maa, e dow jam.;قهوتك ، من فضلك;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;kadi;2;Mi noddat kadi;سوف أتصل ثانيةً;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;woni;2;Mbele aɗa woni Ameriknaajo?;هل أنت أمريكي ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;nde;2;Hol nde puɗɗoto-ɗaa golle?;متى تبدأ العمل؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;wondi;2;Mbele aɗa wondi e weelo?;هل تشعر بالجوع؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;gooto;2;Hay gooto e maɓɓe woodaani.;لا يوجد أي منها;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;hay;2;Hay gooto e maɓɓe woodaani.;لا يوجد أي منها;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;noye;1;Balɗe noye?;كم عدد الأيام ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;juumre;1;Juumre/juumre;عَصِير/ عَصائِر;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;ñaamde;1;ñaamde lewlewndu;عَشَاءٌ خَفِيفٌ;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;lewlewndu;1;ñaamde lewlewndu;عَشَاءٌ خَفِيفٌ;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;nanngude;1;nanngude nguleeki;نَزْلَةُ بَرْدٍ;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;nguleeki;1;nanngude nguleeki;نَزْلَةُ بَرْدٍ;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;towel;1;Alaa towel;ليست هناك منشفة;;;A_valider_locuteur_natif
+fuc;FUC-TH09;9;Conversation;suusi;1;Aɗa suusi?;هل تشعر بالملل؟;;;A_valider_locuteur_natif
+fuc;FUC-TH10;10;Vie Quotidienne;wuro;1;Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan.;شيماء خيدر مغربيّة، من مدينة تطوان;;;A_valider_locuteur_natif
+fuc;FUC-TH10;10;Vie Quotidienne;jeyaa;1;Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan.;شيماء خيدر مغربيّة، من مدينة تطوان;;;A_valider_locuteur_natif
+fuc;FUC-TH10;10;Vie Quotidienne;khaydar;1;Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan.;شيماء خيدر مغربيّة، من مدينة تطوان;;;A_valider_locuteur_natif
+fuc;FUC-TH10;10;Vie Quotidienne;tetouan;1;Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan.;شيماء خيدر مغربيّة، من مدينة تطوان;;;A_valider_locuteur_natif
+fuc;FUC-TH10;10;Vie Quotidienne;maruknaajo;1;Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan.;شيماء خيدر مغربيّة، من مدينة تطوان;;;A_valider_locuteur_natif
+fuc;FUC-TH10;10;Vie Quotidienne;shaimaa;1;Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan.;شيماء خيدر مغربيّة، من مدينة تطوان;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;kisal;13;Gardiiɗo kisal: Jam hiiri!;رجل الأمن: صباح الخير!;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;gardiiɗo;10;Gardiiɗo kisal: Jam hiiri!;رجل الأمن: صباح الخير!;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;hol;8;Hol ɗee nate fof?;وَمَا كُلُّ هَذِهِ الصُّورُ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;maa;8;Ko oo woni sehil maa?;هَذِهِ صَدِيقَتُكِ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;miin;7;Teddungal ngal ko miin, porfeseer Khalid.;الشَّرَفُ لِي يَا أُسْتاذ خَالِد;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;miɗo;6;Miɗo wiyee Khalid Mahmuud;اسْمِي خَالِد مَحْمُود;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;aɗa;5;Aɗa jeyaa e leydi Jordani?;أَنْتِ مِنَ الْأُرْدُن؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;tati;4;"""Gooto, ɗiɗo, tati, nayi"".";"""واحد، اثنان، ثلاثة، أربعة""";;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;leydi;4;Aɗa jeyaa e leydi Jordani?;أَنْتِ مِنَ الْأُرْدُن؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;ɗaa;4;Gardiiɗo kisal: Hol no ngonir-ɗaa?;رجل الأمن: كيف حالك؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;kadi;4;Kadi yoo jam won e mon;وَعَلَيْكُمُ السَّلَام;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;alla;4;Cukalel ngel: Miɗo selli, yettu Alla.;الطفل: بخير والحمد لله;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;sehilaaɓe;4;Aɗa jogii sehilaaɓe heewɓe e Facebook, Hatem?;لَدَيْكَ أَصْدِقَاءُ كَثِيرُونَ عَلَى الْفَيْسْبُوك يَا حَاتِم؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;jogii;4;Aɗa jogii sehilaaɓe heewɓe e Facebook, Hatem?;لَدَيْكَ أَصْدِقَاءُ كَثِيرُونَ عَلَى الْفَيْسْبُوك يَا حَاتِم؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;nder;4;Ɓeydude limoore sarwisaaji e marsandiisuuji e nder luumooji;رفع عدد الخدمات والسلع في الأسواق;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;waktu;3;Binndol ko waktu gooto;الكتابةُ ساعةٌ واحدة;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;khalid;3;Miɗo wiyee Khalid Mahmuud;اسْمِي خَالِد مَحْمُود;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;woni;3;Ko oo woni sehil maa?;هَذِهِ صَدِيقَتُكِ؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;jeyaa;3;Aɗa jeyaa e leydi Jordani?;أَنْتِ مِنَ الْأُرْدُن؟;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;geɗe;3;Ɓeydude hoolaare soodooɓe e geɗe;تعزيز ولاء المستهلكين نحو المنتجات;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;suad;3;Jabbama. Mbiyetee-mi ko Suad Muntasir.;أَهْلًا وَسَهْلًا. وأَنَا اسْمِي سُعَاد مُنْتَصِر;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;mon;3;Kadi yoo jam won e mon;وَعَلَيْكُمُ السَّلَام;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;ngel;3;Cukalel ngel: Miɗo selli, yettu Alla.;الطفل: بخير والحمد لله;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;golle;3;Kalitee haaldude, hollirde maanaa, e golle moƴƴe;جودة النطق، وتمثيل المعنى، والأداء الجيد;;;A_valider_locuteur_natif
+fuc;FUC-TH11;11;Éducation;ina;3;"""Yiyngo ministeer oo ina waɗi senaareeji tati :";"""وكانت رؤية الوزارة ثلاثة سيناريوهات:";;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;belɗo;1;Ko ɗoo woni kabaaru belɗo ko fayti e Corona:;وهذه بعض الأخبار الجيّدة عن كورونا:;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;ɗoo;1;Ko ɗoo woni kabaaru belɗo ko fayti e Corona:;وهذه بعض الأخبار الجيّدة عن كورونا:;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;kabaaru;1;Ko ɗoo woni kabaaru belɗo ko fayti e Corona:;وهذه بعض الأخبار الجيّدة عن كورونا:;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;corona;1;Ko ɗoo woni kabaaru belɗo ko fayti e Corona:;وهذه بعض الأخبار الجيّدة عن كورونا:;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;woni;1;Ko ɗoo woni kabaaru belɗo ko fayti e Corona:;وهذه بعض الأخبار الجيّدة عن كورونا:;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;fayti;1;Ko ɗoo woni kabaaru belɗo ko fayti e Corona:;وهذه بعض الأخبار الجيّدة عن كورونا:;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;yurmeende;1;Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama.;السلام عليكم ورحمة الله. مرحبا بكم مشاهدينا وصباحكم سعيد;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;njaraama;1;Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama.;السلام عليكم ورحمة الله. مرحبا بكم مشاهدينا وصباحكم سعيد;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;yiyooɓe;1;Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama.;السلام عليكم ورحمة الله. مرحبا بكم مشاهدينا وصباحكم سعيد;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;waali;1;Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama.;السلام عليكم ورحمة الله. مرحبا بكم مشاهدينا وصباحكم سعيد;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;njaaraama;1;Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama.;السلام عليكم ورحمة الله. مرحبا بكم مشاهدينا وصباحكم سعيد;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;geno;1;Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama.;السلام عليكم ورحمة الله. مرحبا بكم مشاهدينا وصباحكم سعيد;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;kelle;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;abbas;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;nde;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;ƴeew;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;defterdu;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;ihsan;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;deftere;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;liban;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;winndi;1;Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi.;وانظر ص 540 541 من الروض المعطار في خبر الأقطار، بتحقيق إحسان عباس، مكتبة لبنان.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;yeewtere;1;Jokku e ndee yeewtere e nder yeewtere ndee e hello eɓɓoore ndee.;شاركونا هذا النقاش على البث الحيّ وفي صفحة البرنامج.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;hello;1;Jokku e ndee yeewtere e nder yeewtere ndee e hello eɓɓoore ndee.;شاركونا هذا النقاش على البث الحيّ وفي صفحة البرنامج.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;nder;1;Jokku e ndee yeewtere e nder yeewtere ndee e hello eɓɓoore ndee.;شاركونا هذا النقاش على البث الحيّ وفي صفحة البرنامج.;;;A_valider_locuteur_natif
+fuc;FUC-TH12;12;Santé;jokku;1;Jokku e ndee yeewtere e nder yeewtere ndee e hello eɓɓoore ndee.;شاركونا هذا النقاش على البث الحيّ وفي صفحة البرنامج.;;;A_valider_locuteur_natif
+fuc;FUC-TH13;13;Voyages;wuro;1;Ñalawma keso e wuro keso, on njaaraama.;يوم جديد ومدينة جديدة، إلى اللقاء.;;;A_valider_locuteur_natif
+fuc;FUC-TH13;13;Voyages;njaaraama;1;Ñalawma keso e wuro keso, on njaaraama.;يوم جديد ومدينة جديدة، إلى اللقاء.;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;juulirde;2;Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi;مسجد الكريستال، (أو المسجد البلّوريّ)، ماليزيا;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;walla;2;Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi;مسجد الكريستال، (أو المسجد البلّوريّ)، ماليزيا;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;kiristaal;2;Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi;مسجد الكريستال، (أو المسجد البلّوريّ)، ماليزيا;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;jamanuuji;1;Jamanuuji daartol;حقب تاريخية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;artifakteeji;1;Artifakteeji goongaaji;قطع أثرية حقيقية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;goongaaji;1;Artifakteeji goongaaji;قطع أثرية حقيقية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;ngol;1;Turtol ngol heewaani;إقبال غير عادي;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;heewaani;1;Turtol ngol heewaani;إقبال غير عادي;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;turtol;1;Turtol ngol heewaani;إقبال غير عادي;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;janngugol;1;Nokku janngugol Qur'aana elektoronik;المَقْرَأة الإلكترونية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;nokku;1;Nokku janngugol Qur'aana elektoronik;المَقْرَأة الإلكترونية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;elektoronik;1;Nokku janngugol Qur'aana elektoronik;المَقْرَأة الإلكترونية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;bizantiin;1;Ko heddii e Bizantiin;آثار بيزنطية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;arab;1;Haalaaji ngam jannginde ɗemngal Arab;قصص لتعليم اللغة العربية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;jannginde;1;Haalaaji ngam jannginde ɗemngal Arab;قصص لتعليم اللغة العربية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;ɗemngal;1;Haalaaji ngam jannginde ɗemngal Arab;قصص لتعليم اللغة العربية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;ngam;1;Haalaaji ngam jannginde ɗemngal Arab;قصص لتعليم اللغة العربية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;haalaaji;1;Haalaaji ngam jannginde ɗemngal Arab;قصص لتعليم اللغة العربية;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;ottomaan;1;Kuutorɗe ummoraade e jamaanu Ottomaan en;أدوات من العصر العثماني;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;ummoraade;1;Kuutorɗe ummoraade e jamaanu Ottomaan en;أدوات من العصر العثماني;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;jamaanu;1;Kuutorɗe ummoraade e jamaanu Ottomaan en;أدوات من العصر العثماني;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;kuutorɗe;1;Kuutorɗe ummoraade e jamaanu Ottomaan en;أدوات من العصر العثماني;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;leydi;1;Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi;مسجد الكريستال، (أو المسجد البلّوريّ)، ماليزيا;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;ballu;1;Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi;مسجد الكريستال، (أو المسجد البلّوريّ)، ماليزيا;;;A_valider_locuteur_natif
+fuc;FUC-TH14;14;Culture;malesi;1;Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi;مسجد الكريستال، (أو المسجد البلّوريّ)، ماليزيا;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;ina;9;Ina wallita e ustude teddeendi ɓanndu ɓurtundi;يساعد على فقدان الوزن الزائد في الجسم;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;leydi;9;Deental huunde e nguurndam e dow Leydi;استقرار المادة العضوية على الأرض;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;reende;6;Reende ndiyam e pollugol;حماية المياه من التلوث;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;nokkuuji;5;Reende nokkuuji ɗii e pollugol;الحفاظ على البيئة من التلوث;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;nder;5;Ustugol mborosaaji mooftaaɗi e nder nokkuuji mborosaaji;التقليل من حجم النفايات المتجّمعة في مكبّات النفايات;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;resndo;4;Resndo njamndi;إعادة تدوير المعادن;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;ɗum;4;Rajonaade njaru ndiyam e reende ɗum e pollugol;ترشيد استهلاك الماء، وحمياته من التلوث;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;pollugol;3;Reende ndiyam e pollugol;حماية المياه من التلوث;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;sosde;3;Sosde reseŋuuji e parkeeji;إنشاء المحميات والحدائق;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;laddeeji;3;Sosde walla moƴƴinde nokkuuji ɓuuɓɗi e nokkuuji laddeeji;إنشاء أو تجديد الأراضي الرطبة والمحميّات البرية;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;ngam;3;Accu leɗɗe maayɗe ngam ɓuuɓde e nder leydi.;ترك الأشجار الميتة لتتحلل بشكل طبيعي في التربة;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;noon;3;Hisnude tago, haa arti noon e laddeeji, leɗɗe, e leɗɗe goɗɗe.;الحفاظ على الطبيعة من غابات وأشجار وغيرها;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;otooji;2;Huutoraade otooji jamaa;استعمال وسائل النقل الجماعي;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;njaru;2;Rationalisation njaru kuuraa;ترشيد استهلاك الطاقة الكهربائية;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;kaayitaaji;2;kaayitaaji daneeji e daneeji;الورق الأبيض والملون;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;parkeeji;2;Sosde reseŋuuji e parkeeji;إنشاء المحميات والحدائق;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;haa;2;leɗɗe ɓutte haa abada;الأشجار دائمة الخضرة;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;mbaydi;2;Defte jogiiɗe mbaydi ɓuuɓndi, softundi;الكتب المُحاطة بغلاف رقيق ولين;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;aawde;2;Aawde leɗɗe ɗe yooro haɗata;زراعة النباتات المقاومة للجفاف;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;ummoriiɗo;2;Semmbe ɓuuɓol ummoriiɗo e ɓuuɓol lewru;طاقة المد والجزر الناتجة من جاذبية القمر;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;golle;2;Reende golle miniraaje ɗe ngonaa nuunɗuɗe;الابتعاد عن عمليات التعدين الجائرة;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;laabi;2;Uddude mboros tooke njamndi e laabi potɗi;التخلص من النفايات المعدنية السامة بالطرق الصحيحة;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;ustude;2;Ina wallita e ustude teddeendi ɓanndu ɓurtundi;يساعد على فقدان الوزن الزائد في الجسم;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;wallita;2;Ina wallita e ustude teddeendi ɓanndu ɓurtundi;يساعد على فقدان الوزن الزائد في الجسم;;;A_valider_locuteur_natif
+fuc;FUC-TH15;15;Environnement;ɓanndu;2;Ina wallita e ustude teddeendi ɓanndu ɓurtundi;يساعد على فقدان الوزن الزائد في الجسم;;;A_valider_locuteur_natif
+fuc;FUC-TH16;16;Religion;iid;1;Iid al-Fitr... ko timmoode timmunde lewru koorka;عيد الفطر.. مسك ختام شهر رمضان;;;A_valider_locuteur_natif
+fuc;FUC-TH16;16;Religion;timmoode;1;Iid al-Fitr... ko timmoode timmunde lewru koorka;عيد الفطر.. مسك ختام شهر رمضان;;;A_valider_locuteur_natif
+fuc;FUC-TH16;16;Religion;fitr;1;Iid al-Fitr... ko timmoode timmunde lewru koorka;عيد الفطر.. مسك ختام شهر رمضان;;;A_valider_locuteur_natif
+fuc;FUC-TH16;16;Religion;timmunde;1;Iid al-Fitr... ko timmoode timmunde lewru koorka;عيد الفطر.. مسك ختام شهر رمضان;;;A_valider_locuteur_natif
+fuc;FUC-TH17;17;Économie;amerik;1;Nebam Amerik kadi ɓeydiima fotde 2%, fotde 57 dolaar e barel.;كما ارتفع الخام الأمريكي بنحو 2% مقتربا من 57 دولارا للبرميل;;;A_valider_locuteur_natif
+fuc;FUC-TH17;17;Économie;dolaar;1;Nebam Amerik kadi ɓeydiima fotde 2%, fotde 57 dolaar e barel.;كما ارتفع الخام الأمريكي بنحو 2% مقتربا من 57 دولارا للبرميل;;;A_valider_locuteur_natif
+fuc;FUC-TH17;17;Économie;barel;1;Nebam Amerik kadi ɓeydiima fotde 2%, fotde 57 dolaar e barel.;كما ارتفع الخام الأمريكي بنحو 2% مقتربا من 57 دولارا للبرميل;;;A_valider_locuteur_natif
+fuc;FUC-TH17;17;Économie;kadi;1;Nebam Amerik kadi ɓeydiima fotde 2%, fotde 57 dolaar e barel.;كما ارتفع الخام الأمريكي بنحو 2% مقتربا من 57 دولارا للبرميل;;;A_valider_locuteur_natif
+fuc;FUC-TH17;17;Économie;fotde;1;Nebam Amerik kadi ɓeydiima fotde 2%, fotde 57 dolaar e barel.;كما ارتفع الخام الأمريكي بنحو 2% مقتربا من 57 دولارا للبرميل;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ina;3;Mbele ndiyam ɗam ina moƴƴi?;الماء مناسب؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ɗum;1;Ɗum ko njamndi mboɗeeri.;هذا مصنوع من النحاس.;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ndiyam;1;Mbele ndiyam ɗam ina moƴƴi?;الماء مناسب؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ɗam;1;Mbele ndiyam ɗam ina moƴƴi?;الماء مناسب؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;mbele;1;Mbele ndiyam ɗam ina moƴƴi?;الماء مناسب؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;moƴƴi;1;Mbele ndiyam ɗam ina moƴƴi?;الماء مناسب؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;gasa;1;Woɗɓe ina gasa tawa ko gilaasi.;لا بد أن غيره قد صنع من الزجاج;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;woɗɓe;1;Woɗɓe ina gasa tawa ko gilaasi.;لا بد أن غيره قد صنع من الزجاج;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;tawa;1;Woɗɓe ina gasa tawa ko gilaasi.;لا بد أن غيره قد صنع من الزجاج;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;gilaasi;1;Woɗɓe ina gasa tawa ko gilaasi.;لا بد أن غيره قد صنع من الزجاج;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ɗoo;1;Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.;يمكنكم متابعة بقية الفيلم من هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;heddii;1;Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.;يمكنكم متابعة بقية الفيلم من هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;filmo;1;Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.;يمكنكم متابعة بقية الفيلم من هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ndaarde;1;Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.;يمكنكم متابعة بقية الفيلم من هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;waawi;1;Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.;يمكنكم متابعة بقية الفيلم من هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;aɗa;1;Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.;يمكنكم متابعة بقية الفيلم من هنا;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;ƴiye;1;Hol ko woni so en kuutoriima won e ƴiye roose?;ماذا لو استخدمنا بعض وريقات الورد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;roose;1;Hol ko woni so en kuutoriima won e ƴiye roose?;ماذا لو استخدمنا بعض وريقات الورد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;won;1;Hol ko woni so en kuutoriima won e ƴiye roose?;ماذا لو استخدمنا بعض وريقات الورد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;hol;1;Hol ko woni so en kuutoriima won e ƴiye roose?;ماذا لو استخدمنا بعض وريقات الورد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;woni;1;Hol ko woni so en kuutoriima won e ƴiye roose?;ماذا لو استخدمنا بعض وريقات الورد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;kuutoriima;1;Hol ko woni so en kuutoriima won e ƴiye roose?;ماذا لو استخدمنا بعض وريقات الورد؟;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;acciri;1;O maayi o acciri en deftere nde maayataa haa abada.;مات وترك لنا كتابا لا يموت .;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;nde;1;O maayi o acciri en deftere nde maayataa haa abada.;مات وترك لنا كتابا لا يموت .;;;A_valider_locuteur_natif
+fuc;FUC-TH18;18;Technologie et innovation;abada;1;O maayi o acciri en deftere nde maayataa haa abada.;مات وترك لنا كتابا لا يموت .;;;A_valider_locuteur_natif
