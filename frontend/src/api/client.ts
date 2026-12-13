@@ -3,6 +3,9 @@ import type {
   CheckAnswerResponse,
   ExerciseQuestion,
   LanguageCode,
+  LeconDetail,
+  LeconElement,
+  ProgrammeItem,
 } from "./types";
 import * as demo from "./demo";
 
@@ -14,11 +17,6 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * "api"  : le backend Django répond.
- * "demo" : backend injoignable → on bascule sur un petit jeu de données local
- *          (extrait de data/processed/app_ready.csv) pour que l'appli reste utilisable.
- */
 export type Mode = "api" | "demo";
 let mode: Mode | null = null;
 const listeners = new Set<(m: Mode) => void>();
@@ -43,14 +41,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   });
   const isJson = res.headers.get("content-type")?.includes("application/json");
-  // Un proxy Vite sans backend renvoie souvent du HTML ou un 502/504 : on le traite comme "injoignable".
   if (!isJson) throw new TypeError("Backend unreachable");
   const body = await res.json();
   if (!res.ok) throw new ApiError(body?.detail ?? `Erreur ${res.status}`, res.status);
   return body as T;
 }
 
-/** Essaie l'API ; en cas de panne réseau, passe en mode démo. Les erreurs métier (400/404) remontent. */
 async function withFallback<T>(apiCall: () => Promise<T>, demoCall: () => T): Promise<T> {
   if (mode === "demo") return demoCall();
   try {
@@ -85,7 +81,35 @@ export function checkAnswer(payload: CheckAnswerRequest): Promise<CheckAnswerRes
   );
 }
 
-/** Permet de retenter l'API après une bascule en mode démo. */
+export async function fetchProgrammes(language: LanguageCode = "fuc"): Promise<ProgrammeItem[]> {
+  const data = await request<ProgrammeItem[]>(`/programmes/?language_code=${language}`);
+  setMode("api");
+  return data;
+}
+
+export async function fetchLeconDetail(code: string): Promise<LeconDetail> {
+  const data = await request<LeconDetail>(`/lecons/${encodeURIComponent(code)}/`);
+  setMode("api");
+  return data;
+}
+
+let audioEnCours: HTMLAudioElement | null = null;
+
+/**
+ * Joue la prononciation générée par le modèle TTS (champ audio_url, rempli côté Django par
+ * « python manage.py importer_audio_tts »). Pas de repli sur la voix du navigateur.
+ * Renvoie false si l'élément n'a pas encore d'audio.
+ */
+export function lireElement(el: Pick<LeconElement, "audio_url">): boolean {
+  if (!el.audio_url) return false;
+  // Les chemins /media/... sont servis par le même serveur que l'API (proxy Vite en développement).
+  const url = new URL(el.audio_url, new URL(API_BASE, window.location.href)).href;
+  audioEnCours?.pause();
+  audioEnCours = new Audio(url);
+  audioEnCours.play().catch(() => {});
+  return true;
+}
+
 export function resetMode() {
   mode = null;
 }

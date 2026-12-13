@@ -1,0 +1,824 @@
+code,texte_pulaar
+FUC-001,Jam ñalli
+FUC-002,Jam waali
+FUC-003,No mbaddaa?
+FUC-004,Jam tan
+FUC-005,Tana alaa?
+FUC-006,A jaraama
+FUC-007,Mbebe
+FUC-008,Bismilla
+FUC-009,"Bismilla, ñaamde."
+FUC-010,Jam ñalli Baaba.
+FUC-011,Jam waali Neene.
+FUC-012,A jaraama sanne.
+FUC-013,No mbaddaa mawnam?
+FUC-014,No mbaddaa jooni?
+FUC-015,"Jam tan, a jaraama."
+FUC-016,Jam tan e kikiide.
+FUC-017,Jam tan e fajiri.
+FUC-018,No innde maa?
+FUC-019,Innde am ko...
+FUC-020,Hoto iwudaa?
+FUC-021,Mi iwi ko...
+FUC-022,En ngennditoy
+FUC-023,Allah wallu
+FUC-024,No galle be?
+FUC-025,Moyyi
+FUC-026,Moyyi sanne.
+FUC-027,Hoto iwudaa?
+FUC-028,No innde maa?
+FUC-029,En ngennditoy janngo.
+FUC-030,Allah wallu mawnam.
+FUC-031,"Moyyi, mi iwi galle."
+FUC-032,Gorko oo no innde?
+FUC-033,Baaba am no ɗoo.
+FUC-034,Neene am no to.
+FUC-035,Innde am ko Ahmad.
+FUC-036,Mi iwi ko Nouakchott.
+FUC-037,Tana alaa e galle be?
+FUC-038,Wonaa
+FUC-039,Eey
+FUC-040,Alaa
+FUC-041,Hee!
+FUC-042,Mawnam
+FUC-043,Minnam
+FUC-044,Baaba
+FUC-045,Neene
+FUC-046,"Eey, mi andi."
+FUC-047,"Mbebe Baaba, joodade."
+FUC-048,"Alaa, wonaa miin."
+FUC-049,"Hee minnam, arde ɗoo."
+FUC-050,Gorko
+FUC-051,Jam
+FUC-052,Innde
+FUC-053,Galle
+FUC-054,Fajiri
+FUC-055,Kikiide
+FUC-056,Janngo
+FUC-057,Jooni
+FUC-058,Miin
+FUC-059,Sanne
+FUC-060,Joodade
+FUC-061,Ñaamde
+FUC-062,Andi
+FUC-063,Wallu
+FUC-064,Iwi
+FUC-065,Ngennditoy
+FUC-066,Jamma á njool!
+FUC-067,"Jamma á njool, mbe nani?"
+FUC-068,Mbe yetto-daa?
+FUC-069,Yetto-de am ko [Ba].
+FUC-070,Ada selli?
+FUC-071,"Mbe selli, alhamdullilah."
+FUC-072,"Mbe yaha, mbo nani."
+FUC-073,Allah wallu-ma.
+FUC-074,Go'o
+FUC-075,Ɗiɗi
+FUC-076,Tati
+FUC-077,Nay
+FUC-078,Joy
+FUC-079,Jee-go'o
+FUC-080,Jee-ɗiɗi
+FUC-081,Jee-tati
+FUC-082,Heddii tati.
+FUC-083,Addude nay.
+FUC-084,Addude ɗiɗi ɗiɗi.
+FUC-085,Tati e nay.
+FUC-086,Jee-go’o no ɗoo.
+FUC-087,Jee-nay
+FUC-088,Sappo
+FUC-089,Heewi
+FUC-090,Famɗi
+FUC-091,Fof
+FUC-092,Seedage
+FUC-093,Wootere
+FUC-094,Ɗiɗi ɗiɗi
+FUC-095,Heewi sanne.
+FUC-096,Famɗi sanne.
+FUC-097,Joy no heewi.
+FUC-098,Sappo no famɗi.
+FUC-099,Seedage e seedage.
+FUC-100,Joy e joy ko sappo.
+FUC-101,Teemerre
+FUC-102,Ngal
+FUC-103,Ɗuum
+FUC-104,Heddii
+FUC-105,Tan
+FUC-106,Rokkude
+FUC-107,Addude
+FUC-108,Yi'i
+FUC-109,Fof no ɗoo.
+FUC-110,Teemerre ko heewi.
+FUC-111,Ngal ko gorko.
+FUC-112,Ɗuum ko moyyi.
+FUC-113,Ɗiɗi no heddii.
+FUC-114,Rokkude am fof.
+FUC-115,Mi andi ɗuum.
+FUC-116,Ngal no famɗi.
+FUC-117,Go'o tan heddii.
+FUC-118,Mi yi'i sappo.
+FUC-119,Rokkude am go’o.
+FUC-120,Mi yi'i gorko wootere.
+FUC-121,Seedage tan mi yidi.
+FUC-122,Mi yidi ñaamde seedage.
+FUC-123,Addu go'o e ɗiɗi.
+FUC-124,"Am tati, ɗum heewi."
+FUC-125,Arde
+FUC-126,Yahde
+FUC-127,Ñaamde
+FUC-128,Yarde
+FUC-129,Joodade
+FUC-130,Darade
+FUC-131,Andude
+FUC-132,Yidde
+FUC-133,Yi'de ɗuum.
+FUC-134,"Ummade, yahde!"
+FUC-135,"Jawde, yahde!"
+FUC-136,Addude mbehe.
+FUC-137,Waawde
+FUC-138,Nande
+FUC-139,Yi'de
+FUC-140,Haalde
+FUC-141,Ummade
+FUC-142,Wallude
+FUC-143,Nanngude
+FUC-144,Accude
+FUC-145,Nande minnam.
+FUC-146,"Heese, haalde."
+FUC-147,Mi waawde haalde.
+FUC-148,Janngude
+FUC-149,Winndude
+FUC-150,Lootade
+FUC-151,Daanade
+FUC-152,Fina
+FUC-153,Gollude
+FUC-154,Jabde
+FUC-155,Jawde
+FUC-156,Daanade jooni.
+FUC-157,Fina fajiri.
+FUC-158,Gollude ɗoo.
+FUC-159,Jabde ɗuum.
+FUC-160,Heese
+FUC-161,Wiide
+FUC-162,Addude
+FUC-163,Rokkude
+FUC-164,Torade
+FUC-165,Hulde
+FUC-166,Yidi
+FUC-167,Mbehe
+FUC-168,Arde ɗoo jooni.
+FUC-169,Yahde to galle.
+FUC-170,Mi yidi janngude.
+FUC-171,Wallude baaba maa.
+FUC-172,Accude ɗuum ɗoo.
+FUC-173,Lootade kikiide fof.
+FUC-174,Wiide jam tan.
+FUC-175,Mi hulde alaa.
+FUC-176,Joodade e jullere.
+FUC-177,Darade yeeso am.
+FUC-178,Nanngude deftere maa.
+FUC-179,Mi yidi yarde mbehe.
+FUC-180,Mi andi gorko oo.
+FUC-181,Mi winndude innde am.
+FUC-182,Mbe nji-mi nyaamde.
+FUC-183,Ar nyaamen!
+FUC-184,"Wallam, jaay-am."
+FUC-185,Ko woni? mi waali-ma.
+FUC-186,"Imma, yaaw!"
+FUC-187,Mi ummi-ma jooni.
+FUC-188,Hol mo nji-daa?
+FUC-189,Nji-mi ko baaba-ma.
+FUC-190,Ɗoo
+FUC-191,To
+FUC-192,Yeeso
+FUC-193,Caggal
+FUC-194,Dow
+FUC-195,Ley
+FUC-196,Nder
+FUC-197,Yaasi
+FUC-198,Yahde to.
+FUC-199,Darade yeeso.
+FUC-200,Caggal galle.
+FUC-201,Dow taabal.
+FUC-202,Ley jullere.
+FUC-203,Nder galle.
+FUC-204,Holto?
+FUC-205,Honde?
+FUC-206,Hombo?
+FUC-207,Hol ko?
+FUC-208,Holno?
+FUC-209,Sooko
+FUC-210,Tigi
+FUC-211,Kadi
+FUC-212,Honde ngennditoy?
+FUC-213,Holno mbaddaa?
+FUC-214,Miin kadi.
+FUC-215,Hombo woni ɗoo?
+FUC-216,Hol ko ngyidudaa?
+FUC-217,Nan
+FUC-218,Janngo
+FUC-219,Hanki
+FUC-220,Fajiri
+FUC-221,Kikiide
+FUC-222,Watti
+FUC-223,Badi
+FUC-224,Mbele
+FUC-225,Nan jooni.
+FUC-226,Kikiide no watti.
+FUC-227,Watti e ɗoo.
+FUC-228,Sabu
+FUC-229,Taabal
+FUC-230,Jullere
+FUC-231,Ɗoo no moyyi.
+FUC-232,Yaasi no heewi.
+FUC-233,Holto baaba maa?
+FUC-234,"Tigi, mi andi."
+FUC-235,Janngo mi yahde.
+FUC-236,Hanki mi ñaamde.
+FUC-237,Fajiri no moyyi.
+FUC-238,Galle no badi.
+FUC-239,Mbele a andi?
+FUC-240,Sabu mi yidi.
+FUC-241,Sooko o iwi galle.
+FUC-242,Hol to njey-daa?
+FUC-243,Njey-mi ko [Futa].
+FUC-244,Hol nde ngar-daa?
+FUC-245,Mi ari ko hanki.
+FUC-246,Deftere
+FUC-247,Karambol
+FUC-248,Alluwal
+FUC-249,Kaaye
+FUC-250,Jullere
+FUC-251,Taabal
+FUC-252,Janngirdu
+FUC-253,Klas
+FUC-254,Karambol ɗiɗi.
+FUC-255,Janngotoo tinnitaade.
+FUC-256,Lesson
+FUC-257,Eksame
+FUC-258,Gandal
+FUC-259,Fitirdu
+FUC-260,Damal
+FUC-261,Galo
+FUC-262,Waktu
+FUC-263,Sa'a
+FUC-264,Wudditinde galo.
+FUC-265,Waktu yaltude.
+FUC-266,Sa'a sappo.
+FUC-267,Mago
+FUC-268,Jannginoo
+FUC-269,Janngotoo
+FUC-270,Cewi
+FUC-271,Sembe
+FUC-272,Labbi
+FUC-273,Mawni
+FUC-274,Addu
+FUC-275,Addu deftere maa.
+FUC-276,Gandal ko sembe.
+FUC-277,Alluwal no labbi.
+FUC-278,"Addu fitirdu, labbinde."
+FUC-279,Klas oo no mawni.
+FUC-280,Winndu
+FUC-281,Ommba
+FUC-282,Wudditinde
+FUC-283,Yaltude
+FUC-284,Winndu e alluwal.
+FUC-285,Joodade e jullere.
+FUC-286,Dow taabal am.
+FUC-287,Ommba damal ngal.
+FUC-288,Jannginoo no arde.
+FUC-289,Cewi alaa ɗoo.
+FUC-290,Gandal no woodi.
+FUC-291,Karambol am no ɗoo.
+FUC-292,Kaaye oo no famɗi.
+FUC-293,Janngirdu am no badi.
+FUC-294,Deftere am no moyyi.
+FUC-295,Klas am no yaasi.
+FUC-296,Lesson oo no tiiɗi.
+FUC-297,Eksame oo no weeɓi.
+FUC-298,Mago am no nder klas.
+FUC-299,Addu deftere-ma.
+FUC-300,Ina nder booro am.
+FUC-301,Winndu e ɗee ɗereji.
+FUC-302,Janngde nde ina weli.
+FUC-303,Ndar tablo o.
+FUC-304,Ine hoyi sanne.
+FUC-305,Deƴƴude
+FUC-306,Heɗitade
+FUC-307,Yeewtade
+FUC-308,Nattirde
+FUC-309,Woowde
+FUC-310,Ñemmbu
+FUC-311,Suttude
+FUC-312,Naatde
+FUC-313,"Deƴƴude, heɗitade!"
+FUC-314,Woowde gollude.
+FUC-315,Ñemmbu jannginoo.
+FUC-316,Suttude jooni.
+FUC-317,Heɗitade jannginoo.
+FUC-318,Fekkitorde
+FUC-319,Haaldude
+FUC-320,Jogitade
+FUC-321,Labbinde
+FUC-322,Gannude
+FUC-323,Puddude
+FUC-324,Itto
+FUC-325,Habbude
+FUC-326,Fekkitorde sanne.
+FUC-327,Gannude gollude.
+FUC-328,Lannude winndude.
+FUC-329,Woppude haalde.
+FUC-330,Moftude
+FUC-331,Lannude
+FUC-332,Wudditinde
+FUC-333,Ommba
+FUC-334,Semtinde
+FUC-335,Tinnitaade
+FUC-336,Faddaade
+FUC-337,Senndude
+FUC-338,Wudditinde damal.
+FUC-339,Faddaade fitina.
+FUC-340,Waylude
+FUC-341,Faaminde
+FUC-342,Hollo
+FUC-343,Seerude
+FUC-344,Yaltude
+FUC-345,Woppude
+FUC-346,Fitina
+FUC-347,Waylude jullere.
+FUC-348,Yaltude yaasi.
+FUC-349,Yeewtade lesson maa.
+FUC-350,Nattirde wonaa moyyi.
+FUC-351,Naatde nder klas.
+FUC-352,Haaldude e minnam.
+FUC-353,Jogitade deftere maa.
+FUC-354,Labbinde klas fof.
+FUC-355,Puddude lesson nan.
+FUC-356,Habbude waktu maa.
+FUC-357,Moftude kaaye fof.
+FUC-358,Ommba deftere maa.
+FUC-359,Tinnitaade e gandal.
+FUC-360,Senndude kaaye ɗoo.
+FUC-361,Hollo deftere maa.
+FUC-362,Seerude e fitina.
+FUC-363,Semtinde suka oo.
+FUC-364,Itto deftere dow taabal.
+FUC-365,Faaminde lesson suka be.
+FUC-366,Deeyin-ee jooni.
+FUC-367,Eey ustad.
+FUC-368,Woto ñeebe! naat.
+FUC-369,Mi yardi-ma ustad.
+FUC-370,Laabal taabal-ma.
+FUC-371,Mi moosti defte ɗe.
+FUC-372,Uddu damal ngal.
+FUC-373,"Mbo nani, jam tan."
+FUC-374,Goonga
+FUC-375,Fennde
+FUC-376,Teddugal
+FUC-377,Fitina
+FUC-378,Munyal
+FUC-379,Semteende
+FUC-380,Sago
+FUC-381,Pinal
+FUC-382,Semteende suka.
+FUC-383,Konngol goonga.
+FUC-384,Tiɗnaare
+FUC-385,Barkee
+FUC-386,Ngoral
+FUC-387,Moyyere
+FUC-388,Hakkilo
+FUC-389,Gidgol
+FUC-390,Peeñi
+FUC-391,Koolol
+FUC-392,Barkee Allah.
+FUC-393,Ngoral gorko.
+FUC-394,Dardal
+FUC-395,Sembe
+FUC-396,Lo'ere
+FUC-397,Adab
+FUC-398,Jikke
+FUC-399,Sari'a
+FUC-400,Paykun
+FUC-401,Suka
+FUC-402,Dardal moyyi.
+FUC-403,Sembe gorko.
+FUC-404,Sari'a janngirdu.
+FUC-405,Paykun tinnitaade.
+FUC-406,Suka gorko.
+FUC-407,Lo’ere suka.
+FUC-408,Konngol
+FUC-409,Woodi
+FUC-410,Goonga no woodi.
+FUC-411,Fennde alaa ɗoo.
+FUC-412,Teddugal no moyyi.
+FUC-413,Munyal ko gandal.
+FUC-414,Tiɗnaare e gollude.
+FUC-415,Moyyere no heewi.
+FUC-416,Hakkilo e lesson.
+FUC-417,Peeñi e haalde.
+FUC-418,Adab no moyyi.
+FUC-419,Sago am ko gandal.
+FUC-420,Pinal no woodi ɗoo.
+FUC-421,Gidgol baaba e neene.
+FUC-422,Koolol am e maa.
+FUC-423,Jikke am no mawni.
+FUC-424,Haal goonga tan.
+FUC-425,Mi janngi teddungal.
+FUC-426,Tiinnu sanne.
+FUC-427,Mi janngi subaka o.
+FUC-428,Ina tiiɗi
+FUC-429,Ina weeɓi
+FUC-430,Ina woodi
+FUC-431,Labɗo
+FUC-432,Ñawɗo
+FUC-433,Tampini
+FUC-434,Seerii
+FUC-435,Mawɗo
+FUC-436,Labɗo sanne.
+FUC-437,Seerii Baaba.
+FUC-438,Ina tiiɗi sanne.
+FUC-439,Ina weeɓi janngude.
+FUC-440,Famɗo
+FUC-441,Juutɗo
+FUC-442,Raɓɓo
+FUC-443,Belɗo
+FUC-444,Metuɗo
+FUC-445,Yontere
+FUC-446,Lebbi
+FUC-447,Hitaande
+FUC-448,Metuɗo alaa.
+FUC-449,Yontere fof.
+FUC-450,Lebbi sappo.
+FUC-451,Hitaande moyyere.
+FUC-452,Mawɗo e famɗo.
+FUC-453,Juutɗo e raɓɓo.
+FUC-454,Asbit
+FUC-455,Juma
+FUC-456,Altine
+FUC-457,Wuro
+FUC-458,Jooni
+FUC-459,Bimbi
+FUC-460,Futuro
+FUC-461,Geeje
+FUC-462,Mi tampini jooni.
+FUC-463,Asbit e Juma.
+FUC-464,Caggal
+FUC-465,Tiiɗi
+FUC-466,Weeɓi
+FUC-467,Caggal lesson.
+FUC-468,Ñawɗo alaa ɗoo.
+FUC-469,Belɗo sanne miin.
+FUC-470,Altine mi gollude.
+FUC-471,Bimbi mi fina.
+FUC-472,Futuro no arde.
+FUC-473,Geeje mi daanade.
+FUC-474,Wuro am no badi.
+FUC-475,Jooni mi andi fof.
+FUC-476,Waktu o yoni.
+FUC-477,Janngde nde gasi?
+FUC-478,Ɓiɓɓe
+FUC-479,Ɓesngu
+FUC-480,Weltaare
+FUC-481,Weelo
+FUC-482,Balɗe
+FUC-483,Seeɗa
+FUC-484,Pijirlooji
+FUC-485,Huunde
+FUC-486,e weltaare
+FUC-487,balɗe seeɗa
+FUC-488,Balɗe noye?
+FUC-489,Jogii
+FUC-490,Soodde
+FUC-491,Hokku
+FUC-492,Weltaa / Weltii
+FUC-493,Sikki
+FUC-494,Yetti
+FUC-495,Juumre/juumre
+FUC-496,ñaamde lewlewndu
+FUC-497,nanngude nguleeki
+FUC-498,Alaa towel
+FUC-499,Aɗa suusi?
+FUC-500,siiri nastirde
+FUC-501,Aɗa yaha soodde?
+FUC-502,Miɗo weltii jooni
+FUC-503,hokku am tuubaako
+FUC-504,Mi yiɗaa ɗum
+FUC-505,Mi noddat kadi
+FUC-506,Aɗa jogii kamera?
+FUC-507,Aɗa yiɗi janngude?
+FUC-508,Ko bannge funnaange.
+FUC-509,Aɗa yiɗi pijirlooji?
+FUC-510,Annoore ndee gollataa
+FUC-511,Miin mi naamnaaki ɗuum.
+FUC-512,"Ngaree, e dow jam."
+FUC-513,"Joweeɗiɗi, e dow jam"
+FUC-514,Manchester e dow jam
+FUC-515,Mbele ina woodi garanti?
+FUC-516,Huunde fof ko anndinde?
+FUC-517,Mbele ko ɗum kuurse?
+FUC-518,Aɗa jogii ɓiɓɓe na?
+FUC-519,Mbele aɗa woni Ameriknaajo?
+FUC-520,Eey miɗo sikki noon
+FUC-521,Mbele aɗa jogii njoɓdi?
+FUC-522,Kondisioner oo ina golla
+FUC-523,Mi bettii kilooji ɗiɗi
+FUC-524,Mi yetti mon jur
+FUC-525,Koyngal am waɗii goonga
+FUC-526,O nattii hoɗde ɗoo.
+FUC-527,Mi ɓuuɓtii suukara oo
+FUC-528,Hol nde puɗɗoto-ɗaa golle?
+FUC-529,Mi yiɗi fijo karte
+FUC-530,Miɗo jogii kees simme
+FUC-531,Miɗo jogii asiraagal yah-ngartaa
+FUC-532,Miɗo yiɗi neldude wire
+FUC-533,"Kafe maa, e dow jam."
+FUC-534,Hol no ɓesngu maa woniri?
+FUC-535,Hol to nde filmaa ?
+FUC-536,Mbele aɗa wondi e weelo?
+FUC-537,Miɗo sikki alaa ko bonnata
+FUC-538,Miɗo wondi e sehilaaɓe am
+FUC-539,"On njaaraama, ɗum ina heddi."
+FUC-540,A don wada dume jonta?
+FUC-541,Hay gooto e maɓɓe woodaani.
+FUC-542,Hol innde maa e limoore maa?
+FUC-543,Mi alaa haaju e hay huunde
+FUC-544,Kadi yo o wuur e asamaan
+FUC-545,Hol to telefoŋ ɓurɗo ɓadaade woni?
+FUC-546,Ko ina wona waktu gooto e feccere
+FUC-547,Hol no foti ko ekipaaji ɗii njoɓata?
+FUC-548,Golle
+FUC-549,Jamma
+FUC-550,Jaŋde
+FUC-551,Ñalnde kala
+FUC-552,Fijirde
+FUC-553,Laamu
+FUC-554,Nokku
+FUC-555,Jannga
+FUC-556,Timmina
+FUC-557,Naftoroo
+FUC-558,"Shaimaa Khaydar ko Maruknaajo, jeyaa ko e wuro Tetouan."
+FUC-559,Duɗal
+FUC-560,Jaŋde
+FUC-561,Ƴeewndo
+FUC-562,Kaayitaaji
+FUC-563,Neɗɗo
+FUC-564,Ñalnde
+FUC-565,Tonngoode
+FUC-566,Walla
+FUC-567,Koppi kaayitaaji walla paaspoor
+FUC-568,Ngam
+FUC-569,Jannginde
+FUC-570,Sanu
+FUC-571,Jannde aroore
+FUC-572,Binndol ngol
+FUC-573,Baaba: Eey
+FUC-574,Siyno: Hashim
+FUC-575,Foto neɗɗo
+FUC-576,Janngude ngam jaŋde
+FUC-577,"Porogaraam belɗo, yuɓɓondirɗo."
+FUC-578,Cukalel: Jam hiiri!
+FUC-579,Baaba: On njaaraama
+FUC-580,Seede adres hoɗorde
+FUC-581,Binndol ko waktu gooto
+FUC-582,Hol ɗee nate fof?
+FUC-583,Ceerno o: Jam waali.
+FUC-584,Cukalel: Ko mi Misiranaajo
+FUC-585,"""Gooto, ɗiɗo, tati, nayi""."
+FUC-586,Jaagorɗo oo: A jaaraama!
+FUC-587,"Almuɓɓe: On njaaraama, jannginoowo!"
+FUC-588,Gardiiɗo kisal: Jam hiiri!
+FUC-589,Gardiiɗo kisal: On njaaraama.
+FUC-590,Miɗo wiyee Khalid Mahmuud
+FUC-591,Ustugol kuutoragol kaɓirɗe binndaaɗe
+FUC-592,Ko oo woni sehil maa?
+FUC-593,Aɗa jeyaa e leydi Jordani?
+FUC-594,Gardiiɗo kisal: Hol no ngonir-ɗaa?
+FUC-595,Ɓeydude hoolaare soodooɓe e geɗe
+FUC-596,Innde arandeere: Hashim Muhammadu Fuad
+FUC-597,Jabbama. Mbiyetee-mi ko Suad Muntasir.
+FUC-598,Heɗto fotde hojomaaji capanɗe tati
+FUC-599,Gardiiɗo kisal: Duuɓi noye njogiɗaa?
+FUC-600,Gorko kisal: Mr Abdul Ghaafour?
+FUC-601,Kadi yoo jam won e mon
+FUC-602,Cukalel: Miɗo ɗo e baaba am
+FUC-603,"On njaaraama Rami, hol no ngonir-ɗaa?"
+FUC-604,"Gorko oo: Ko teddungal, Miss Suad."
+FUC-605,"Teddungal ngal ko miin, porfeseer Khalid."
+FUC-606,"Miin ko mi Siriyanke, wuro Damas"
+FUC-607,Hol to fotooje galle maa ngoni?
+FUC-608,Gardiiɗo kisal: Hol mo ngon-ɗaa ɗoo?
+FUC-609,Janngude ngam faamde miijo ngoɗngo ngoo
+FUC-610,Hitaande jaŋde hesere fuɗɗiima to Gaza.
+FUC-611,"Jam waali, miin Fadil, ummoriiɗo Angalteer"
+FUC-612,"Cukalel ngel: Miɗo selli, yettu Alla."
+FUC-613,Ɓeydagol nafoore e yiɗdeeji keertiiɗi soodooɓe
+FUC-614,"Mi weltiima no feewi, Doktoor Khalid"
+FUC-615,"Mi weltiima no feewi, Miss Suad"
+FUC-616,Hollirde ko njanngu-ɗaa caggal nde paam-ɗaa ɗum
+FUC-617,Yeewtere ndee waɗii hojomaaji sappo e joyi.
+FUC-618,Sifaa tataɓo oo : ko jaŋde e-learning
+FUC-619,"Almuudo: Eey, oo ko sehil am Faatima."
+FUC-620,"Aɗa jogii sehilaaɓe heewɓe e Facebook, Hatem?"
+FUC-621,Mbele aɗa jogii miñiraaɓe rewɓe e worɓe?
+FUC-622,"Gardiiɗo kisal: Hoto cikkito, hol innde maa?"
+FUC-623,Cukalel ngel: Mi yahri ko duubi sappo
+FUC-624,Jaagorgal kisal: Aɗa anndi adres ɓesngu maa?
+FUC-625,Baaba: Goonga... Yettoore Alla. A don toy?
+FUC-626,Nguurndam alaa ko ganndal e nehdi alaa.
+FUC-627,"Kalitee haaldude, hollirde maanaa, e golle moƴƴe"
+FUC-628,"On njaaraama Emad, yettoode Alla. Mi jammu."
+FUC-629,Jaagorgal kisal : Hol ngenndi maa ?
+FUC-630,Waawde yiylaade e heɓde kabaruuji e nofru
+FUC-631,Anndinde tolno e doole pottital hakkunde sosiyeteeji
+FUC-632,Janngude fartaŋŋeeji yeeyde ngam anndude kulhuli garooji
+FUC-633,Gardiiɗo kisal: Kadi hol to baaba maa woni?
+FUC-634,Gardiiɗo kisal: Aɗa siftora tonngoode telefoŋ baaba maa?
+FUC-635,"Ustugol njoɓdi kaalis, kam e golle e waktu."
+FUC-636,Baawgol jannginoowo waɗde wiɗto koyɗol ko o yiɗi
+FUC-637,"""Yiyngo ministeer oo ina waɗi senaareeji tati :"
+FUC-638,Ɓeydude limoore sarwisaaji e marsandiisuuji e nder luumooji
+FUC-639,Cukalel ngel: Mbi'etee-mi ko Shaaker Abdel Gaafur Al-Asyuti
+FUC-640,Gardiiɗo kisal: Min ngoni ko sara damal tataɓal.
+FUC-641,Mbele oo suka debbo juutɗo ko miñi maa debbo?
+FUC-642,Janngude ngam mooftude hujjaaji e geɗe dow toɓɓere wootere
+FUC-643,Kadi ko mi janngoowo e duɗal jaaɓi haaɗtirde gootal.
+FUC-644,"Almuɓɓe: Jam, yurmeende, e barke Alla won e mon."
+FUC-645,Eɗen ɗaminii doole yeeyirde keertiiɗe e nder nokkuuji yeeyirde
+FUC-646,"Noy? Miɗo wiyee Salim Reza, jeyaaɗo to leydi Inndo."
+FUC-647,Ɗee ko natal am e sehilaaɓe am e ɓesngu am.
+FUC-648,"Eey, miɗo jogii miñi am mawɗo e miñi am debbo."
+FUC-649,"Jaagorɗo oo : Min teddiniima e tawtoreede mon, on njaaraama."
+FUC-650,Jaŋde ina hiisee e geɗe ɓurɗe teeŋtude ɗe neɗɗo faarnotoo.
+FUC-651,"Eey, ko mi Jordaniijo, ummoriiɗo wuro Ammaan. Kadi aan, Doktoor?"
+FUC-652,Sifaa 1 : Gargol almudɓe timmungol e nder suudu janngirdu
+FUC-653,"Gardiiɗo kisal : Yaafo mi, seydi Abdul Ghafour. A jabbama."
+FUC-654,Miin ko mi porfeseer to duɗal jaaɓi haaɗtirde Qatar. Be ma?
+FUC-655,Bana ni. Miɗo jogii ko ɓuri teemedde tati sehilaaɓe e Facebook.
+FUC-656,"Ko oo woni yumma am; ko debbo galle, jannguɗo, baawɗo defde."
+FUC-657,"Sosde jikkuuji kesi, tawa ina lomtoo njiimaandi jaŋde e yiɗde binndol."
+FUC-658,"Waawde juuttinde e ustude distance, e ittude caɗeele waktu e nokku."
+FUC-659,"Woɗɗito sehilaaɓe bonɓe, ɓeydu jokkondirde e banndiraaɓe e yimɓe yiɗɓe janngude."
+FUC-660,"Ƴellitde ngalu ɗemɗe, heɓde kelme kese, e janngude sifaaji ɗemɗe kese."
+FUC-661,"Woppude nokku keewɗo toɗɗaaɗo ngam mahngo, e huutoraade ɗum e golle goɗɗe."
+FUC-662,"Tomaa: Miin ko mi Tomaa, ko mi almuudo, mi jeyaa ko Farayse"
+FUC-663,"Muhammadu: Mbiyetee mi ko Muhammadu, ko mi hiisawal, mi jeyaa ko Malaysi"
+FUC-664,"Fatih: Miin mbiyeteemi Fatih, ko mi injenieer, mi ummorii ko leydi Turki."
+FUC-665,"Kumar: Miin mbiyeteemi Kumar, ko mi jaayndiyanke, mi ummorii ko leydi Indiya."
+FUC-666,Sarɗiiji keertiiɗi : Ko ɗeen fannuuji janngetee e nder keertinagol mum en tokosol.
+FUC-667,Mboros
+FUC-668,Ndiyam
+FUC-669,Leydi
+FUC-670,Cellal
+FUC-671,Ñawu
+FUC-672,Safrirde
+FUC-673,Wonde
+FUC-674,Safirde / Safrude
+FUC-675,h. (287-288)
+FUC-676,bani ni
+FUC-677,teskuyaaji les
+FUC-678,A mbali jam
+FUC-679,Bimaristan kaawningol ngol!
+FUC-680,Ko ɗoo woni kabaaru belɗo ko fayti e Corona:
+FUC-681,"Jam waali e yurmeende Geno. On njaraama, yiyooɓe, on njaaraama."
+FUC-682,"Ƴeew kelle 540-541 deftere nde Ihsan Abbas, defterdu Liban winndi."
+FUC-683,Jokku e ndee yeewtere e nder yeewtere ndee e hello eɓɓoore ndee.
+FUC-684,Ñalawma
+FUC-685,Keso
+FUC-686,Luumo
+FUC-687,Defte
+FUC-688,Yimɓe
+FUC-689,Fuɗnaange
+FUC-690,Ñaamduuji
+FUC-691,Yeeyde
+FUC-692,Sooda
+FUC-693,Woni
+FUC-694,"Ñalawma keso e wuro keso, on njaaraama."
+FUC-695,Mahdi
+FUC-696,Daartol
+FUC-697,Nate
+FUC-698,Aarabeeɓe
+FUC-699,Qur'aana
+FUC-700,Keewceeral
+FUC-701,Waɗi
+FUC-702,Heddii
+FUC-703,Keewceeral mahdi
+FUC-704,Jamanuuji daartol
+FUC-705,Artifakteeji goongaaji
+FUC-706,Turtol ngol heewaani
+FUC-707,Nokku janngugol Qur'aana elektoronik
+FUC-708,Ko heddii e Bizantiin
+FUC-709,Haalaaji ngam jannginde ɗemngal Arab
+FUC-710,Kuutorɗe ummoraade e jamaanu Ottomaan en
+FUC-711,"Juulirde Kiristaal (walla Juulirde Al-Ballu), leydi Malesi"
+FUC-712,Juulirde Kiristaal (walla Juulirde Kiristaal) ko juulirde waɗnde kiris laaɓɗo.
+FUC-713,Gardiiɗo musee oo hollitii wonde musee o ina haala daartol leñol Qatar.
+FUC-714,Ndiyam
+FUC-715,Geɗe
+FUC-716,Leɗɗe
+FUC-717,Semmbe
+FUC-718,Geec
+FUC-719,Laaɓal
+FUC-720,Njamndi
+FUC-721,Hisnude
+FUC-722,Resndo njamndi
+FUC-723,Hisnude semmbe
+FUC-724,Waɗde laaɓal geec
+FUC-725,Resndo geɗe leɗɗe
+FUC-726,Huutoraade
+FUC-727,Waɗde
+FUC-728,Huutoraade semmbeeji kesi
+FUC-729,Huutoraade otooji jamaa
+FUC-730,Rationalisation njaru kuuraa
+FUC-731,Resndo njamndi no waawirtee
+FUC-732,kaayitaaji daneeji e daneeji
+FUC-733,Reende ndiyam e pollugol
+FUC-734,Resndo kaayitaaji e karton
+FUC-735,Lootgol otooji e kammu
+FUC-736,"Jaayndeeji, jaayɗe, e cataluuji"
+FUC-737,Sosde reseŋuuji e parkeeji
+FUC-738,leɗɗe ɓutte haa abada
+FUC-739,Huutoroo kaɓirɗe baawɗe huutoraade semmbe
+FUC-740,Reende nokkuuji ɗii e pollugol
+FUC-741,Eɓɓaaɗe mahngo e njuɓɓudi beton
+FUC-742,"Defte jogiiɗe mbaydi ɓuuɓndi, softundi"
+FUC-743,Aawde leɗɗe ɗe yooro haɗata
+FUC-744,Semmbe ɓuuɓol ummoriiɗo e ɓuuɓol lewru
+FUC-745,Reende golle miniraaje ɗe ngonaa nuunɗuɗe
+FUC-746,Uddude mboros tooke njamndi e laabi potɗi
+FUC-747,Ina wallita e ustude teddeendi ɓanndu ɓurtundi
+FUC-748,Deental huunde e nguurndam e dow Leydi
+FUC-749,Ustugol mborosaaji mooftaaɗi e nder nokkuuji mborosaaji
+FUC-750,Ina wallita leɗɗe waasde nguleeki e nder ɓuuɓri.
+FUC-751,Wallude semmbinde leydi e waawde haɓaade waylooji pH
+FUC-752,Waɗde yah-ngartaa juutɗo e yahde walla e werlaaji
+FUC-753,Sosde walla moƴƴinde nokkuuji ɓuuɓɗi e nokkuuji laddeeji
+FUC-754,Accu leɗɗe maayɗe ngam ɓuuɓde e nder leydi.
+FUC-755,"Recycling palastik, gilaas, e njamndi ina waawi geɗe"
+FUC-756,Rajonaade njaru ndiyam e reende ɗum e pollugol
+FUC-757,"Buubi niɓɓi, cakkitiiɗi, ina njillondiri e leɗɗe taƴeeɗe"
+FUC-758,Suɓaade ngalu duumotoongu e ustude coodguuli geɗe palastik
+FUC-759,Waɗde ballal e fawaade e laɓɓinde nokkuuji e renndo
+FUC-760,Leydi : Ina waɗi miniraaji e sifaaji keewɗi goɗɗi
+FUC-761,Ustugol mborosaaji mawɗi ngam reende leydi ndii e mborosaaji
+FUC-762,Semmbe nguleeki leydi ummoriiɗo e jogaade nguleeki les leydi
+FUC-763,"Reende golle njulaagu ɓurtuɗe, baɗɗe batte bonɗe e leydi."
+FUC-764,Reento-ɗee aawde mbaydi ngootiri e nokku gooto laabi keewɗi
+FUC-765,Sosde parkeeji e nokkuuji laddeeji ballooji hisnude kullon tokoson
+FUC-766,Hokkude nokku mo moƴƴi ngam waɗde mbayliigu katyon nder leydi
+FUC-767,Kuutoragol maggol no ndiyam coofɗam e nder gollorɗe peewnugol semmbe
+FUC-768,Ndiyam ina ɓuuɓna gite; so gite njoorii waawataa yiyde laaɓndal.
+FUC-769,Feccere mawnde e ndee ndiyam ina tawee e ƴiye e ƴiiƴam.
+FUC-770,"Hisnude tago, haa arti noon e laddeeji, leɗɗe, e leɗɗe goɗɗe."
+FUC-771,"Ina haɗa ɓanndu neɗɗo ustaade ndiyam, ɗum noon ina usta jikkuuji ɓuuɓɗi."
+FUC-772,"Ɓeydagol yimɓe e Leydi, ɗum woni ɓeydagol keeweendi sabaabu gadano peeñgol mbuuɗu."
+FUC-773,"Huutoraade lampaaji baawɗi huutoraade semmbe, ɗum noon ina usta gaasuuji gaddooji seer."
+FUC-774,Lewru
+FUC-775,Juulde
+FUC-776,Koorka
+FUC-777,Ñalngu
+FUC-778,Juulɓe
+FUC-779,Dewal
+FUC-780,Koorɗo
+FUC-781,Leyɗeele
+FUC-782,Reentina
+FUC-783,Yiytude
+FUC-784,Iid al-Fitr... ko timmoode timmunde lewru koorka
+FUC-785,Petroŋ
+FUC-786,Njulaagu
+FUC-787,Cogguuli
+FUC-788,Nanondiral
+FUC-789,Nebam
+FUC-790,Annduɓe
+FUC-791,Peewnugol
+FUC-792,Ɓeydiima
+FUC-793,Udditii
+FUC-794,Hollitii
+FUC-795,"Nebam Amerik kadi ɓeydiima fotde 2%, fotde 57 dolaar e barel."
+FUC-796,Ganndal
+FUC-797,Rewɓe
+FUC-798,Njamndi mboɗeeri
+FUC-799,Karallaagal
+FUC-800,Makko
+FUC-801,Waɗde / Waɗii
+FUC-802,Huutoraade
+FUC-803,Amina Mohammadu
+FUC-804,Ɗum ko njamndi mboɗeeri.
+FUC-805,Nour Diwoowo
+FUC-806,Ilhan Omar
+FUC-807,Reda Al Tabuuli
+FUC-808,Mbele ndiyam ɗam ina moƴƴi?
+FUC-809,Woɗɓe ina gasa tawa ko gilaasi.
+FUC-810,Aɗa waawi ndaarde ko heddii e filmo oo ɗoo.
+FUC-811,Hol ko woni so en kuutoriima won e ƴiye roose?
+FUC-812,O maayi o acciri en deftere nde maayataa haa abada.
+FUC-813,E dow laylayti defte aarabeeɓe ina tawee nguurndam yimɓe mawɓe mawɓe.
+FUC-814,Moritani
+FUC-815,Kaalis
+FUC-816,Faggudu
+FUC-817,Leƴƴi
+FUC-818,Banke
+FUC-819,Ballal
+FUC-820,Hirnaange
+FUC-821,Sosaa
+FUC-822,Heɓa
+FUC-823,Wiyetee

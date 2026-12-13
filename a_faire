@@ -1,0 +1,210 @@
+================================================================================
+ LINGUINI - GUIDE D'EXÉCUTION
+ Application + génération de la prononciation pulaar (modèle TTS)
+================================================================================
+
+Toutes les commandes se tapent dans « Anaconda Prompt » (Windows : menu
+Démarrer > taper Anaconda Prompt), depuis le dossier du projet, c'est-à-dire
+celui qui contient manage.py.
+
+Sous macOS ou Linux : remplacer « \ » par « / » et « .venv\Scripts\python »
+par « .venv/bin/python ».
+
+
+--------------------------------------------------------------------------------
+0. PRÉREQUIS
+--------------------------------------------------------------------------------
+- Git
+- Anaconda (fournit conda et Anaconda Prompt)
+- Python 3.12 ou 3.13 pour Django (celui d'Anaconda convient)
+- Node.js 18 ou plus, pour le frontend
+- Docker Desktop, pour la base PostgreSQL
+- Un compte Hugging Face et un jeton d'accès de type « Read »
+  (https://huggingface.co/settings/tokens)
+- Facultatif : accès accepté au modèle Kiriku
+  (https://huggingface.co/AIHubSN/Kiriku-Pulaar-TTS)
+- Environ 8 Go de RAM et 6 Go d'espace disque libre pour les modèles
+
+
+--------------------------------------------------------------------------------
+1. RÉCUPÉRER LE PROJET
+--------------------------------------------------------------------------------
+    git clone https://github.com/251025-oss/mauritanian-langs.git
+    cd mauritanian-langs
+    git checkout mauri-pulaar-app
+
+Si le projet est déjà cloné : se placer dans son dossier, puis « git pull ».
+
+
+--------------------------------------------------------------------------------
+2. FICHIER .env ET BASE DE DONNÉES
+--------------------------------------------------------------------------------
+Le fichier .env n'est pas sur GitHub. Créer à la racine du projet un fichier
+nommé .env avec ce contenu (choisir ses propres valeurs) :
+
+    SECRET_KEY=une-longue-chaine-secrete
+    DEBUG=True
+    ALLOWED_HOSTS=localhost,127.0.0.1
+    POSTGRES_DB=doulingo
+    POSTGRES_USER=postgres
+    POSTGRES_PASSWORD=motdepasse
+    DATABASE_URL=postgres://postgres:motdepasse@localhost:5432/doulingo
+    PGADMIN_EMAIL=moi@exemple.com
+    PGADMIN_PASSWORD=motdepasse
+
+Attention :
+- DATABASE_URL doit reprendre exactement POSTGRES_USER, POSTGRES_PASSWORD et
+  POSTGRES_DB.
+- Ne pas copier .env.example tel quel : sa ligne « DATABASE_URL=sqlite:/// »
+  ne fonctionne pas, le projet utilise PostgreSQL.
+- Garder DEBUG=True en développement : c'est ce qui permet à Django de servir
+  les fichiers audio.
+
+Démarrer PostgreSQL (Docker Desktop doit être lancé) :
+
+    docker compose up -d
+
+
+--------------------------------------------------------------------------------
+3. ENVIRONNEMENT DJANGO (une seule fois)
+--------------------------------------------------------------------------------
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
+    .venv\Scripts\python manage.py migrate
+    .venv\Scripts\python manage.py import_pulaar
+
+« import_pulaar » remplit la base avec les leçons (dossier data\pulaar_v6).
+Résultat attendu : « Import terminé avec succès : ... 54 leçons, 823 éléments ».
+À ne faire qu'une fois, sur une base vide.
+
+
+--------------------------------------------------------------------------------
+4. EXPORTER LES TEXTES PULAAR POUR LE MODÈLE TTS
+--------------------------------------------------------------------------------
+    .venv\Scripts\python manage.py exporter_elements_tts
+
+Résultat attendu : « 823 éléments exportés dans ...\tts\donnees\elements.csv »
+
+
+--------------------------------------------------------------------------------
+5. ENVIRONNEMENT DU MODÈLE TTS (une seule fois)
+--------------------------------------------------------------------------------
+Le dossier tts\ a son propre environnement Python 3.11, séparé de Django.
+Lancer les commandes une par une, en attendant la fin de chacune :
+
+    conda create -n linguini-tts python=3.11 -y
+    conda activate linguini-tts
+    pip install -r tts\requirements.txt
+
+Facultatif, pour comparer aussi le modèle Kiriku :
+
+    pip install torchaudio coqui-tts
+
+Ne pas utiliser « pip install -r tts\requirements-kiriku.txt » si ce fichier
+contient encore « TTS==0.19.0 » : sous Windows, ce paquet exige les
+Microsoft C++ Build Tools.
+
+Se connecter à Hugging Face (nécessaire seulement pour Kiriku) :
+
+    huggingface-cli login
+
+- Coller le jeton avec un clic droit : rien ne s'affiche, c'est normal.
+  Appuyer sur Entrée.
+- « Add token as git credential? (Y/n) » : répondre n.
+- Résultat attendu : « Login successful ».
+- Si la commande n'est pas reconnue : hf auth login
+
+
+--------------------------------------------------------------------------------
+6. GÉNÉRER LES AUDIOS
+--------------------------------------------------------------------------------
+Dans l'environnement linguini-tts (« conda activate linguini-tts ») :
+
+    python tts\modele_tts.py tout
+
+Le script fait lire les mêmes 50 éléments à chaque modèle, les note avec un
+score CER (taux d'erreur par caractères, plus il est bas, mieux c'est), retient
+le meilleur et génère un fichier audio par élément dans tts\sortie\final\.
+La première fois, il télécharge environ 5 Go de modèles : compter plusieurs
+dizaines de minutes.
+
+Chez nous : modèle MMS retenu (CER 19,7 %), 823 audios générés.
+
+Variante plus rapide, sans refaire la comparaison (télécharge seulement MMS) :
+
+    python tts\modele_tts.py generer --modele mms
+
+
+--------------------------------------------------------------------------------
+7. RATTACHER LES AUDIOS À L'APPLICATION
+--------------------------------------------------------------------------------
+    .venv\Scripts\python manage.py importer_audio_tts
+
+Résultat attendu : « 823 audios rattachés (modèle : mms) dans ...\media\audio »
+
+
+--------------------------------------------------------------------------------
+8. LANCER L'APPLICATION
+--------------------------------------------------------------------------------
+Fenêtre 1 - backend Django (à laisser ouverte) :
+
+    .venv\Scripts\python manage.py runserver
+
+Fenêtre 2 - frontend (ouvrir un deuxième Anaconda Prompt) :
+
+    cd frontend
+    npm install
+    npm run dev
+
+Ouvrir http://localhost:5173 , aller dans une leçon et cliquer sur le bouton
+haut-parleur 🔊 pour entendre la prononciation.
+
+
+--------------------------------------------------------------------------------
+RACCOURCI : RÉCUPÉRER LES AUDIOS SANS LES REGÉNÉRER
+--------------------------------------------------------------------------------
+Les audios ne sont pas sur GitHub (trop lourds). Si on te transmet le dossier
+tts\sortie\final\ (audios + manifest.json) : le copier au même endroit dans
+ton projet, sauter les étapes 4 à 6, puis faire les étapes 7 et 8.
+
+
+--------------------------------------------------------------------------------
+QUAND LE CONTENU DES LEÇONS CHANGE
+--------------------------------------------------------------------------------
+Refaire les étapes 4, 6 et 7 pour régénérer et rattacher les audios.
+
+
+--------------------------------------------------------------------------------
+PROBLÈMES RENCONTRÉS ET SOLUTIONS
+--------------------------------------------------------------------------------
+- « Failed to resolve 'pypi.org' » pendant un pip install :
+  la connexion Internet a coupé. Vérifier la connexion, relancer la commande.
+
+- « Microsoft Visual C++ 14.0 or greater is required » :
+  c'est l'ancien paquet TTS==0.19.0. Installer à la place :
+  pip install torchaudio coqui-tts
+
+- « [kiriku] ignoré : ... » :
+  Kiriku n'a pas pu être chargé ; le script continue avec MMS.
+  Rien à faire si MMS convient.
+
+- « ARRÊT : ... » :
+  lire le message. Par exemple, si le meilleur modèle dépasse le seuil de
+  50 % : écouter tts\sortie\evaluation\, puis relancer avec --seuil 0.6
+
+- Avertissement sur les « symlinks » (Windows) :
+  sans gravité, le cache des modèles prend seulement plus de place.
+
+- « conda activate » ne fonctionne pas :
+  utiliser Anaconda Prompt plutôt que PowerShell.
+
+- Bouton 🔊 grisé dans l'application :
+  l'étape 7 n'a pas été faite, ou le backend Django n'est pas lancé.
+
+- Bouton 🔊 actif mais aucun son :
+  vérifier DEBUG=True dans .env et que runserver est lancé depuis le dossier
+  du projet (celui qui contient media\audio).
+
+
+Plus de détails sur le modèle TTS : tts\README.md
+================================================================================

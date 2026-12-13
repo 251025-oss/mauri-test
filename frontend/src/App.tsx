@@ -6,6 +6,7 @@ import Learn from "./pages/Learn";
 import Lesson from "./pages/Lesson";
 import Niveau from "./pages/Niveau";
 import Profile from "./pages/Profile";
+import { I18nProvider } from "./state/i18n";
 import { useProgress } from "./state/progress";
 
 /** Garde : connexion obligatoire, puis choix du niveau avant le parcours. */
@@ -19,22 +20,24 @@ function Protege() {
 
 export default function App() {
   return (
-    <Routes>
-      {/* Vidéo d'ouverture, puis connexion / inscription */}
-      <Route path="/" element={<Intro />} />
-      <Route path="/connexion" element={<Auth />} />
+    <I18nProvider>
+      <Routes>
+        {/* Vidéo d'ouverture, puis connexion / inscription */}
+        <Route path="/" element={<Intro />} />
+        <Route path="/connexion" element={<Auth />} />
 
-      <Route element={<Protege />}>
-        <Route element={<Layout />}>
-          <Route path="/niveau" element={<Niveau />} />
-          <Route path="/apprendre" element={<Learn />} />
-          <Route path="/profil" element={<Profile />} />
+        <Route element={<Protege />}>
+          <Route element={<Layout />}>
+            <Route path="/niveau" element={<Niveau />} />
+            <Route path="/apprendre" element={<Learn />} />
+            <Route path="/profil" element={<Profile />} />
+          </Route>
+          {/* La leçon s'affiche en plein écran, sans barre de navigation */}
+          <Route path="/lecon/:index" element={<Lesson />} />
         </Route>
-        {/* La leçon s'affiche en plein écran, sans barre de navigation */}
-        <Route path="/lecon/:index" element={<Lesson />} />
-      </Route>
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </I18nProvider>
   );
 }

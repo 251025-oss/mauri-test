@@ -112,4 +112,9 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 
+# Fichiers media : audios générés par le modèle TTS (tts/), copiés par
+# « python manage.py importer_audio_tts » dans media/audio/.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

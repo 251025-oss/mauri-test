@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 backups/*.sql
 backups/*.json
+
+# Modele TTS : poids telecharges (plusieurs Go, refuses par GitHub au-dela de 100 Mo)
+tts/modeles/
