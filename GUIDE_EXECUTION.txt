@@ -1,4 +1,4 @@
-================================================================================
+﻿================================================================================
  LINGUINI - GUIDE D'EXÉCUTION
  Application + génération de la prononciation pulaar (modèle TTS)
 ================================================================================
@@ -29,8 +29,8 @@ par « .venv/bin/python ».
 --------------------------------------------------------------------------------
 1. RÉCUPÉRER LE PROJET
 --------------------------------------------------------------------------------
-    git clone https://github.com/251025-oss/mauritanian-langs.git
-    cd mauritanian-langs
+    git clone https://github.com/251025-oss/mauri-test.git
+    cd mauri-test
     git checkout mauri-pulaar-app
 
 Si le projet est déjà cloné : se placer dans son dossier, puis « git pull ».
