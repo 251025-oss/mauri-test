@@ -93,23 +93,21 @@ export async function fetchLeconDetail(code: string): Promise<LeconDetail> {
   return data;
 }
 
-/** Joue l'enregistrement audio s'il existe, sinon utilise la synthèse vocale du navigateur. */
-export function lireElement(el: Pick<LeconElement, "texte_pulaar" | "audio_url">) {
-  if (el.audio_url) {
-    const audio = new Audio(el.audio_url);
-    audio.play().catch(() => {});
-    return;
-  }
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  const s = window.speechSynthesis;
-  s.cancel();
-  const u = new SpeechSynthesisUtterance(el.texte_pulaar);
-  const voix = s.getVoices();
-  const voixFr = voix.find((v) => v.lang.toLowerCase().startsWith("fr"));
-  if (voixFr) u.voice = voixFr;
-  u.lang = "fr-FR";
-  u.rate = 0.82;
-  window.setTimeout(() => s.speak(u), 80);
+let audioEnCours: HTMLAudioElement | null = null;
+
+/**
+ * Joue la prononciation générée par le modèle TTS (champ audio_url, rempli côté Django par
+ * « python manage.py importer_audio_tts »). Pas de repli sur la voix du navigateur.
+ * Renvoie false si l'élément n'a pas encore d'audio.
+ */
+export function lireElement(el: Pick<LeconElement, "audio_url">): boolean {
+  if (!el.audio_url) return false;
+  // Les chemins /media/... sont servis par le même serveur que l'API (proxy Vite en développement).
+  const url = new URL(el.audio_url, new URL(API_BASE, window.location.href)).href;
+  audioEnCours?.pause();
+  audioEnCours = new Audio(url);
+  audioEnCours.play().catch(() => {});
+  return true;
 }
 
 export function resetMode() {

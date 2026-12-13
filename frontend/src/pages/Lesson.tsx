@@ -354,6 +354,8 @@ export default function Lesson() {
                     type="button"
                     className="sound-btn"
                     onClick={() => lireElement(item)}
+                    disabled={!item.audio_url}
+                    title={item.audio_url ? undefined : t("الصوت غير متوفر بعد", "Audio pas encore généré")}
                     aria-label={t("استمع للنطق", "Écouter la prononciation")}
                   >
                     🔊
@@ -384,7 +386,13 @@ export default function Lesson() {
         <footer className="lesson-foot">
           <div className="foot-inner" style={{ justifyContent: "space-between", gap: 12 }}>
             {item && (
-              <button type="button" className="btn ghost" onClick={() => lireElement(item)}>
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => lireElement(item)}
+                disabled={!item.audio_url}
+                title={item.audio_url ? undefined : t("الصوت غير متوفر بعد", "Audio pas encore généré")}
+              >
                 🔊 {t("استمع", "Écouter")}
               </button>
             )}
@@ -510,6 +518,8 @@ export default function Lesson() {
                         type="button"
                         className="sound-btn"
                         onClick={() => lireElement(line)}
+                        disabled={!line.audio_url}
+                        title={line.audio_url ? undefined : t("الصوت غير متوفر بعد", "Audio pas encore généré")}
                         aria-label={t("استمع", "Écouter")}
                       >
                         🔊
@@ -627,6 +637,8 @@ export default function Lesson() {
                 type="button"
                 className="sound-btn"
                 onClick={() => lireElement(q.target)}
+                disabled={!q.target.audio_url}
+                title={q.target.audio_url ? undefined : t("الصوت غير متوفر بعد", "Audio pas encore généré")}
                 aria-label={t("استمع للنطق", "Écouter la prononciation")}
               >
                 🔊

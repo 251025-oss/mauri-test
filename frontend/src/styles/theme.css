@@ -369,4 +369,5 @@ a { color: inherit; text-decoration: none; }
 .pulaar-word { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 34px; font-weight: 900; color: var(--green-deep); }
 .option .text.ar { font-size: 20px; }
 .sound-btn { border: 0; background: var(--gold); border-radius: 14px; width: 48px; height: 48px; font-size: 22px; cursor: pointer; box-shadow: var(--shadow); }
+.sound-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 .phonetique { margin-top: 6px; font-size: 17px; font-weight: 700; color: var(--ink-soft); }

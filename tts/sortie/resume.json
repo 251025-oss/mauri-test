@@ -1,0 +1,10 @@
+{
+  "cer_moyen": {
+    "mms": 0.19727573344554764
+  },
+  "echecs": {
+    "kiriku": "ImportError: \nFrom Pytorch 2.9, the torchcodec library is required for audio IO, but it was not\nfound in your environment. You can install it with Coqui's `codec` extra:\n```\npip install coqui-tts[codec]\n```\n"
+  },
+  "taille_echantillon": 50,
+  "asr": "SalimDiallo/mms-1b-pular-asr"
+}

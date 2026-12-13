@@ -1,0 +1,5 @@
+# Environnement du dossier tts, séparé de celui de Django (Python 3.11 recommandé, voir README.md).
+torch
+transformers==4.46.3  # version indiquée par la fiche de Kiriku, compatible avec Coqui TTS 0.19
+numpy
+scipy

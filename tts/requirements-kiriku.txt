@@ -1,0 +1,4 @@
+# Candidat Kiriku (Coqui TTS) : Python 3.9 à 3.11 uniquement. À installer après requirements.txt.
+# TTS==0.19.0
+torchaudio
+coqui-tts

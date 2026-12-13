@@ -134,8 +134,10 @@ class Element(models.Model):
     prononciation_arabe = models.TextField(blank=True)
     texte_arabe = models.TextField()
 
-    # Prévu pour l'intégration future des enregistrements audio
-    audio_url = models.URLField(blank=True)
+    # Prononciation générée par le modèle TTS (dossier tts/), ex. /media/audio/FUC-001.wav.
+    # Remplie par « python manage.py importer_audio_tts ». CharField plutôt qu'URLField :
+    # un chemin relatif doit rester valide (dans l'admin notamment).
+    audio_url = models.CharField(max_length=200, blank=True)
 
     # Traçabilité et validation pédagogique
     origine_arabe = models.CharField(max_length=100, blank=True)
